@@ -12,6 +12,8 @@
 #include "explosion.h"
 #include "sauvegarde.h"
 #include "victoire_defaite.h"
+#include "pause.h"
+#include "enemis.h"
 
 int main(void)
 {
@@ -21,9 +23,11 @@ int main(void)
     entite joueur;
     bombe bombe_joueur;
     bonus bonus_jeu;
+    entite enemis[NB_MAX];
     int fin_jeu = 0;
     int en_menu = 1;
     int etat_jeu = quitter;
+    int etat_p;
     int touche_bombe = 0;
     int touche_save = 0;
     int touche_load = 0;
@@ -33,7 +37,11 @@ int main(void)
     int victoire_affichee = 0;
     int audio_initialise = 0;
     int bonus_actif_precedent;
-    int i, j;
+    int i, j, k, l;
+    int continue_p = 0;
+    int afficher_e = 0;
+    int pos_x[LIGNES * COLONNES];
+    int pos_y[LIGNES * COLONNES];
     explosion explosion_joueur;
     MLV_Keyboard_button touche;
     MLV_Font *police_bouton;
@@ -120,6 +128,25 @@ int main(void)
     {
         touche = MLV_KEYBOARD_NONE;
 
+         if (MLV_get_keyboard_state(MLV_KEYBOARD_ESCAPE) == MLV_PRESSED){
+            continue_p = 1;
+            MLV_clear_window(MLV_COLOR_BLACK);
+            interface_pause(police_titre,police_bouton);
+            MLV_actualise_window();
+            
+            while(continue_p){
+                etat_p = interagir_pause(police_bouton);
+                if (etat_p == Continuer)/*faudra faire l'interaction pause ptn*/{
+                    continue_p = 0;
+                }
+                else if (etat_p == Menu){
+                    printf("Ne fonctionne pas...\n");
+                }
+                
+            }
+        }
+
+
         if (MLV_get_keyboard_state(MLV_KEYBOARD_ESCAPE) == MLV_PRESSED)
         {
             fin_jeu = 1;
@@ -171,6 +198,15 @@ int main(void)
             joueur_touche_explosion(&explosion_joueur, &joueur))
             joueur.est_en_vie = 0;
 
+        if (afficher_e)
+        {
+            for (j = 0; j < k; j++) {
+                if (enemis[j].est_en_vie) {
+                    deplacer_enemis(&enemis[j], map);
+                }
+            }
+        }
+
         if (MLV_get_keyboard_state(MLV_KEYBOARD_e) == MLV_PRESSED)
         {
             if (!touche_bombe && bombe_joueur.b.est_en_vie == 0)
@@ -212,15 +248,24 @@ int main(void)
             touche_load = 0;
         }
 
-        if (MLV_get_keyboard_state(MLV_KEYBOARD_r) == MLV_PRESSED)
-        {
-            if (!touche_rand)
-            {
-                rempl_lvl_1(map);
+        if (MLV_get_keyboard_state(MLV_KEYBOARD_r) == MLV_PRESSED) {
+            if (!touche_rand) {
                 rempl_lvl_rand(map);
+                l = detect_zeros(pos_x,pos_y,map);
+                k = (rand() % (4-1))+1;
+                for(j=0;j<k;j++){
+                    i = rand() % l;
+                    init_enemis(&enemis[j],pos_x[i],pos_y[i]);
+                    l--;
+                    pos_x[i] = pos_x[l]; /*On ecrase les coordonnées prise pour eviter les doublons*/
+                    pos_y[i] = pos_y[l];
+                }
+                
                 initialiser_joueur(&joueur, 1, 1);
                 victoire_affichee = 0;
+                printf("[TEST] Carte aleatoire generee.\n");
                 touche_rand = 1;
+                afficher_e = 1;
             }
         }
         else
@@ -236,6 +281,7 @@ int main(void)
                 initialiser_joueur(&joueur, 1, 1);
                 victoire_affichee = 0;
                 touche_lvl1 = 1;
+                afficher_e = 0;
             }
         }
         else
@@ -273,6 +319,9 @@ int main(void)
         if (bombe_joueur.b.est_en_vie == 1)
             afficher_bombe(bombe_joueur, bonus_jeu.effet.actif);
         afficher_joueur(joueur, sprite_joueur);
+        if(afficher_e){
+            afficher_enemis(enemis,k); /*affiche les ennemis seulement apres le niveau 1*/
+        }
         if (victoire_affichee)
             MLV_draw_text_with_font(200, 20, "VICTOIRE !", police_titre, MLV_COLOR_YELLOW);
         MLV_actualise_window();
