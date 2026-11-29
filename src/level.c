@@ -93,3 +93,17 @@ void rempl_lvl_rand(int map[LIGNES][COLONNES])
         }
     }
 }
+
+int detect_zeros(int tab_x[LIGNES*COLONNES],int tab_y[LIGNES*COLONNES],int map[LIGNES][COLONNES]){ /*Je prend une taille assez grande pour les tab au cas ou*/
+    int i,j,n=0;
+    for(i=1;i<LIGNES-1;i++){
+        for(j=1;j<COLONNES-1;j++){
+            if(map[i][j] == 0 && !((i == 1 && j == 1)||(i == 1 && j == 2)||(i == 2 && j == 1))){ /*Pour eviter que les mob spawn sur le sprite*/
+                tab_x[n] = j; /*J'enregistre les positions dans 2 tableaux*/
+                tab_y[n] = i;
+                n++;
+            }
+        }
+    }
+    return n;
+}

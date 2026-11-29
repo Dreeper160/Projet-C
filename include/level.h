@@ -9,10 +9,14 @@ typedef struct {
     MLV_Image *mur_incassable;
 } Images_niveau;
 
+
 /* @brief */
 void rempl_lvl_1(int map[LIGNES][COLONNES]);
 /* @brief */
 void rempl_lvl_rand(int map[LIGNES][COLONNES]);
+
+int detect_zeros(int tab_x[LIGNES*COLONNES],int tab_y[LIGNES*COLONNES],int map[LIGNES][COLONNES]);
+
 /* @brief */ 
 void charger_images_niveau(Images_niveau *imgs);
 /* @brief */

@@ -1,0 +1,54 @@
+#include <MLV/MLV_all.h>
+#include "constante.h"
+#include "pause.h"
+
+void interface_pause(MLV_Font *font_titre,MLV_Font *font_boutons){
+    int pos_x[NB_MAX] = {260, 250, 230};
+    int pos_y[NB_MAX] = {180, 280, 380};
+    char *textes[NB_MAX] = {"Continuer", "Sauvegarder", "Menu principale"};
+    int i;
+
+    MLV_draw_text_with_font(270, 80, "Pause", font_titre, MLV_COLOR_WHITE);
+
+    for (i = 0; i < NB_MAX; i++)
+    {
+        MLV_draw_adapted_text_box_with_font(
+            pos_x[i], pos_y[i],
+            textes[i],
+            font_boutons,
+            INTERLIGNE,
+            MLV_COLOR_WHITE, MLV_COLOR_WHITE, MLV_COLOR_BLACK,
+            MLV_TEXT_CENTER);
+    }
+}
+
+int interagir_pause(MLV_Font *font_boutons)
+{
+    int largeur[NB_MAX], hauteur[NB_MAX];
+    int mx, my, i;
+    int e;
+    Pause etats[NB_MAX] = {Continuer, Sauvegarder, Menu};
+    int pos_x[NB_MAX] = {260, 250, 230};
+    int pos_y[NB_MAX] = {180, 280, 380};
+    char *textes[NB_MAX] = {"Continuer", "Sauvegarder", "Menu principale"};
+  
+
+    for (i = 0; i < NB_MAX; i++)
+    {
+        MLV_get_size_of_adapted_text_box_with_font(
+            textes[i], font_boutons, INTERLIGNE, &largeur[i], &hauteur[i]);
+    }
+
+    MLV_wait_mouse(&mx, &my);
+    e = -1;
+    for (i = 0; i < NB_MAX; i++)
+    {
+        if (mx >= pos_x[i] && mx <= pos_x[i] + largeur[i] && my >= pos_y[i] && my <= pos_y[i] + hauteur[i])
+        {
+            e = etats[i];
+        }
+    }
+    return e;
+}
+
+
