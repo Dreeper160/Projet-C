@@ -23,6 +23,9 @@
 #define FRAMES_IGNITE 5
 #define T_IGNITE 0.250 /* Le temps d'ignition */
 #define DUREE_EXPLOSION 0.5 /** Durée d'affichage, en secondes. */
+/*score*/
+#define SCORE_MORT_ENNEMI 150
+#define SCORE_MUR_DETRUIT 50
 /*ressources*/
 #define FONT "Ressources/fonts/ARCADECLASSIC.TTF"
 /*

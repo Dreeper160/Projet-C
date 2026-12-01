@@ -47,6 +47,7 @@ int main(void)
     int audio_initialise = 0;
     int bonus_actif_precedent;
     int i, j, k = 0, l;
+    int nb_ennemis_vivants = 0;
     int continue_p = 0;
     int afficher_e = 0;
     int pos_x[LIGNES * COLONNES];
@@ -117,6 +118,7 @@ int main(void)
             niveau = 1;
             score = 0;
             afficher_e = 0;
+            nb_ennemis_vivants = 0;
             victoire_affichee = 0;
             defaite_affichee = 0;
             debut_niveau = time(NULL);
@@ -127,6 +129,8 @@ int main(void)
         {
             if (charger_partie(map, &joueur, 1) == 0)
             {
+                afficher_e = 0;
+                nb_ennemis_vivants = 0;
                 victoire_affichee = 0;
                 defaite_affichee = 0;
                 debut_niveau = time(NULL);
@@ -206,7 +210,9 @@ int main(void)
         deplacer_joueur(&joueur, touche, map);
         if (bombe_joueur.b.est_en_vie == 1 &&
             bombe_expiree(&bombe_joueur) == 1)
-            executer_explosion(&explosion_joueur, &bombe_joueur, map, &bonus_jeu);
+        {
+            score += executer_explosion(&explosion_joueur, &bombe_joueur, map, &bonus_jeu) * SCORE_MUR_DETRUIT;
+        }
 
         bonus_actif_precedent = bonus_jeu.effet.actif;
         actualiser_bonus(&bonus_jeu);
@@ -226,16 +232,26 @@ int main(void)
 
         actualiser_explosion(&explosion_joueur);
         if (bonus_jeu.effet.actif == 0 &&
-            joueur_touche_explosion(&explosion_joueur, &joueur))
+            entite_touche_explosion(&explosion_joueur, &joueur))
             joueur.est_en_vie = 0;
 
         if (afficher_e)
         {
             for (j = 0; j < k; j++)
             {
-                if (enemis[j].est_en_vie){
+                if (enemis[j].est_en_vie)
+                {
                     deplacer_ennemi(&enemis[j], map);
-                    if (bonus_jeu.effet.actif == 0) joueur_touche_ennemi(enemis[j], &joueur);
+                    if (entite_touche_explosion(&explosion_joueur, &enemis[j]))
+                    {
+                        enemis[j].est_en_vie = 0;
+                        nb_ennemis_vivants--;
+                        score += SCORE_MORT_ENNEMI;
+                    }
+                    else if (bonus_jeu.effet.actif == 0)
+                    {
+                        joueur_touche_ennemi(enemis[j], &joueur);
+                    }
                 }
             }
         }
@@ -273,6 +289,8 @@ int main(void)
             {
                 if (charger_partie(map, &joueur, 1) == 0)
                 {
+                    afficher_e = 0;
+                    nb_ennemis_vivants = 0;
                     victoire_affichee = 0;
                     defaite_affichee = 0;
                     debut_niveau = time(NULL);
@@ -301,6 +319,7 @@ int main(void)
                     pos_y[i] = pos_y[l];
                 }
                 k = j;
+                nb_ennemis_vivants = k;
                 theme_actuel = rand() % 3;
                 niveau++;
                 debut_niveau = time(NULL);
@@ -328,6 +347,7 @@ int main(void)
                 victoire_affichee = 0;
                 defaite_affichee = 0;
                 afficher_e = 0;
+                nb_ennemis_vivants = 0;
                 touche_lvl1 = 1;
             }
         }
@@ -348,6 +368,8 @@ int main(void)
                             map[i][j] = 0;
                     }
                 }
+                for (j = 0; j < k; j++) enemis[j].est_en_vie = 0;
+                nb_ennemis_vivants = 0;
                 touche_victoire = 1;
             }
         }
@@ -359,7 +381,7 @@ int main(void)
         if (!victoire_affichee && !defaite_affichee)
         {
             timer = calculer_temps_restant(debut_niveau, temps_max);
-            if (verif_victoire(map) == 0)
+            if (verif_victoire(map, nb_ennemis_vivants) == 0)
                 victoire_affichee = 1;
             else if (verif_defaite(timer, joueur) == 1)
                 defaite_affichee = 1;
