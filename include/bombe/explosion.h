@@ -31,8 +31,8 @@ typedef struct
  */
 void charger_images_explosion(void);
 void liberer_images_explosion(void);
-void executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES], bonus *bonus_jeu);
-int joueur_touche_explosion(const explosion *exp, const entite *joueur);
+int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES], bonus *bonus_jeu);
+int entite_touche_explosion(const explosion *exp, const entite *e);
 void actualiser_explosion(explosion *exp);
 /**
  * @brief
