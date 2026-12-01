@@ -9,6 +9,7 @@ typedef struct {
     MLV_Image *mur_incassable;
 } Images_niveau;
 
+
 /* @brief */
 void rempl_lvl_1(int map[LIGNES][COLONNES]);
 /* @brief */
