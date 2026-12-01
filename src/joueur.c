@@ -59,7 +59,7 @@ void deplacer_joueur(entite *j, MLV_Keyboard_button touche, int map[LIGNES][COLO
 {
     float futur_x = j->pos.x;
     float futur_y = j->pos.y;
-    float vitesse = 3.0; /* le joueur avance de 3 pixels à chaque image */
+    int vitesse = VITESSE_JOUEUR; /* le joueur avance de 3 pixels à chaque image */
     /* le rayon physique du joueur */
     int rayon_x = (HAUTEUR_JOUEUR / 2) - 2;
     int rayon_y = (LARGEUR_JOUEUR / 2) - 2;
@@ -105,17 +105,10 @@ void deplacer_joueur(entite *j, MLV_Keyboard_button touche, int map[LIGNES][COLO
             j->vitesse_anim = temps_actuel;
             j->frame_actuelle++;
 
-            if (j->frame_actuelle >= max_frames)
-            {
-                j->frame_actuelle = 0;
-            }
+            if (j->frame_actuelle >= max_frames) j->frame_actuelle = 0;
         }
     }
-    else
-    {
-        /* on garde le temps actuelle si le joueur est à l'arret pour ne pas faire bugger l'annimation */
-        j->vitesse_anim = MLV_get_time();
-    }
+    else j->vitesse_anim = MLV_get_time(); /* on garde le temps actuelle si le joueur est à l'arret pour ne pas faire bugger l'animation */
     /* on calcule où se trouveront les 4 bords du joueur en pixels
        on divise par TAILLE_CASE pour savoir dans quelles cases de la map ils tombent */
     coter_gauche = (futur_x - rayon_y) / TAILLE_CASE;
@@ -129,7 +122,7 @@ void deplacer_joueur(entite *j, MLV_Keyboard_button touche, int map[LIGNES][COLO
         map[coter_bas][coter_gauche] == 0 &&
         map[coter_bas][coter_droite] == 0)
     {
-        /* on valide le mouvement si aucun mur ne touche notre cercle */
+        /* on valide le mouvement si aucun mur ne touche notre hitbox */
         j->pos.x = futur_x;
         j->pos.y = futur_y;
     }

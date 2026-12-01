@@ -5,7 +5,7 @@
 
 int sauvegarder_partie(int map[LIGNES][COLONNES], entite j, int nb) {
     int i, l;
-    FILE *f;
+    FILE *f = NULL;
     char *fichiers[4] = {
         "saves/sauvegarde1.txt",
         "saves/sauvegarde2.txt",
@@ -33,7 +33,7 @@ int sauvegarder_partie(int map[LIGNES][COLONNES], entite j, int nb) {
 
 int charger_partie(int map[LIGNES][COLONNES], entite *j, int nb){
      int i, l;
-    FILE *f;
+    FILE *f = NULL;
     char *fichiers[4] = {
         "saves/sauvegarde1.txt",
         "saves/sauvegarde2.txt",

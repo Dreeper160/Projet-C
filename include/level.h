@@ -13,8 +13,10 @@ typedef struct {
 void rempl_lvl_1(int map[LIGNES][COLONNES]);
 /* @brief */
 void rempl_lvl_rand(int map[LIGNES][COLONNES]);
+/* @brief */
+int detect_zeros(int tab_x[LIGNES*COLONNES],int tab_y[LIGNES*COLONNES],int map[LIGNES][COLONNES]);
 /* @brief */ 
-void charger_images_niveau(Images_niveau *imgs);
+void charger_images_niveau(Images_niveau *imgs, int n);
 /* @brief */
 void afficher_niveau(int map[LIGNES][COLONNES], Images_niveau imgs);
 /* @brief */
