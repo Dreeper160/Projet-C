@@ -6,19 +6,27 @@
 #include "entite.h"
 #include "level.h"
 #include "joueur.h"
-#include "bombe.h"
-#include "bonus.h"
+#include "bombe/bombe.h"
+#include "bombe/bonus.h"
 #include "menu_du_jeu.h"
-#include "explosion.h"
+#include "bombe/explosion.h"
 #include "sauvegarde.h"
 #include "victoire_defaite.h"
+#include "hud.h"
 #include "pause.h"
-#include "enemis.h"
+#include "ennemi.h"
 
 int main(void)
 {
     int map[LIGNES][COLONNES];
-    Images_niveau imgs;
+    Images_niveau themes[3];
+    MLV_Image *sprites_ennemis[3];
+    int theme_actuel = 0; /* 0 = ruins, 1 = waterfall, 2 = snowdin */
+    int niveau = 1;
+    int score = 0;
+    int temps_max = 120;
+    int timer;
+    time_t debut_niveau = 0;
     MLV_Image *sprite_joueur = NULL;
     entite joueur;
     bombe bombe_joueur;
@@ -35,9 +43,10 @@ int main(void)
     int touche_lvl1 = 0;
     int touche_victoire = 0;
     int victoire_affichee = 0;
+    int defaite_affichee = 0;
     int audio_initialise = 0;
     int bonus_actif_precedent;
-    int i, j, k, l;
+    int i, j, k = 0, l;
     int continue_p = 0;
     int afficher_e = 0;
     int pos_x[LIGNES * COLONNES];
@@ -48,6 +57,7 @@ int main(void)
     MLV_Font *police_titre;
     MLV_Music *musique_bonus = NULL;
 
+    timer = temps_max;
     bombe_joueur.rayon = RAYON_BOMBE_BASE;
     bombe_joueur.b.est_en_vie = 0;
     bombe_joueur.state = BOMBE_MECHE;
@@ -60,7 +70,12 @@ int main(void)
     MLV_create_window("Bomberman", "Bomberman", COLONNES * TAILLE_CASE, LIGNES * TAILLE_CASE);
     MLV_change_frame_rate(60);
 
-    charger_images_niveau(&imgs);
+    for (i = 0; i < 3; i++)
+    {
+        charger_images_niveau(&themes[i], i);
+        charger_images_ennemi(&sprites_ennemis[i], i);
+    }
+
     charger_images_joueur(&sprite_joueur);
     charger_images_bombe();
     charger_images_explosion();
@@ -79,7 +94,11 @@ int main(void)
         liberer_images_bombe();
         liberer_images_explosion();
         liberer_images_trifolium();
-        liberer_images_niveau(&imgs);
+        for (i = 0; i < 3; i++)
+        {
+            liberer_images_niveau(&themes[i]);
+            liberer_images_ennemi(sprites_ennemis[i]);
+        }
         MLV_free_window();
         return 1;
     }
@@ -94,15 +113,29 @@ int main(void)
         if (etat_jeu == jouer)
         {
             rempl_lvl_1(map);
+            theme_actuel = 0; /* Ruins pour le niveau 1 */
+            niveau = 1;
+            score = 0;
+            afficher_e = 0;
+            victoire_affichee = 0;
+            defaite_affichee = 0;
+            debut_niveau = time(NULL);
             initialiser_joueur(&joueur, 1, 1);
             en_menu = 0;
         }
         else if (etat_jeu == charger)
         {
             if (charger_partie(map, &joueur, 1) == 0)
+            {
+                victoire_affichee = 0;
+                defaite_affichee = 0;
+                debut_niveau = time(NULL);
                 en_menu = 0;
+            }
             else
+            {
                 fprintf(stderr, "Impossible de charger la sauvegarde 1.\n");
+            }
         }
         else if (etat_jeu == options)
         {
@@ -149,7 +182,24 @@ int main(void)
 
         if (MLV_get_keyboard_state(MLV_KEYBOARD_ESCAPE) == MLV_PRESSED)
         {
-            fin_jeu = 1;
+            continue_p = 1;
+            MLV_clear_window(MLV_COLOR_BLACK);
+            interface_pause(police_titre, police_bouton);
+            MLV_actualise_window();
+
+            while (continue_p)
+            {
+                etat_p = interagir_pause(police_bouton);
+                if (etat_p == Continuer)
+                {
+                    continue_p = 0;
+                }
+                else if (etat_p == Menu)
+                {
+                    continue_p = 0;
+                    fin_jeu = 1;
+                }
+            }
         }
         else if (MLV_get_keyboard_state(MLV_KEYBOARD_UP) == MLV_PRESSED ||
                  MLV_get_keyboard_state(MLV_KEYBOARD_z) == MLV_PRESSED)
@@ -200,10 +250,10 @@ int main(void)
 
         if (afficher_e)
         {
-            for (j = 0; j < k; j++) {
-                if (enemis[j].est_en_vie) {
-                    deplacer_enemis(&enemis[j], map);
-                }
+            for (j = 0; j < k; j++)
+            {
+                if (enemis[j].est_en_vie)
+                    deplacer_ennemi(&enemis[j], map);
             }
         }
 
@@ -239,7 +289,11 @@ int main(void)
             if (!touche_load)
             {
                 if (charger_partie(map, &joueur, 1) == 0)
+                {
                     victoire_affichee = 0;
+                    defaite_affichee = 0;
+                    debut_niveau = time(NULL);
+                }
                 touche_load = 1;
             }
         }
@@ -248,22 +302,29 @@ int main(void)
             touche_load = 0;
         }
 
-        if (MLV_get_keyboard_state(MLV_KEYBOARD_r) == MLV_PRESSED) {
-            if (!touche_rand) {
+        if (MLV_get_keyboard_state(MLV_KEYBOARD_r) == MLV_PRESSED)
+        {
+            if (!touche_rand)
+            {
                 rempl_lvl_rand(map);
-                l = detect_zeros(pos_x,pos_y,map);
-                k = (rand() % (4-1))+1;
-                for(j=0;j<k;j++){
+                l = detect_zeros(pos_x, pos_y, map);
+                k = (rand() % (4 - 1)) + 1;
+                for (j = 0; j < k && l > 0; j++)
+                {
                     i = rand() % l;
-                    init_enemis(&enemis[j],pos_x[i],pos_y[i]);
+                    init_ennemi(&enemis[j], pos_x[i], pos_y[i]);
                     l--;
-                    pos_x[i] = pos_x[l]; /*On ecrase les coordonnées prise pour eviter les doublons*/
+                    pos_x[i] = pos_x[l];
                     pos_y[i] = pos_y[l];
                 }
-                
+                k = j;
+                theme_actuel = rand() % 3;
+                niveau++;
+                debut_niveau = time(NULL);
                 initialiser_joueur(&joueur, 1, 1);
                 victoire_affichee = 0;
-                printf("[TEST] Carte aleatoire generee.\n");
+                defaite_affichee = 0;
+                afficher_e = 1;
                 touche_rand = 1;
                 afficher_e = 1;
             }
@@ -278,8 +339,13 @@ int main(void)
             if (!touche_lvl1)
             {
                 rempl_lvl_1(map);
+                theme_actuel = 0; /* Ruins pour le niveau 1 */
+                niveau = 1;
+                debut_niveau = time(NULL);
                 initialiser_joueur(&joueur, 1, 1);
                 victoire_affichee = 0;
+                defaite_affichee = 0;
+                afficher_e = 0;
                 touche_lvl1 = 1;
                 afficher_e = 0;
             }
@@ -309,21 +375,35 @@ int main(void)
             touche_victoire = 0;
         }
 
-        if (verif_victoire(map) == 0)
-            victoire_affichee = 1;
+        if (!victoire_affichee && !defaite_affichee)
+        {
+            timer = calculer_temps_restant(debut_niveau, temps_max);
+            if (verif_victoire(map) == 0)
+                victoire_affichee = 1;
+            else if (verif_defaite(timer, joueur) == 1)
+                defaite_affichee = 1;
+        }
 
         MLV_clear_window(MLV_COLOR_BLACK);
-        afficher_niveau(map, imgs);
+        afficher_niveau(map, themes[theme_actuel]);
         afficher_trifolium(&bonus_jeu);
         afficher_explosion(&explosion_joueur);
         if (bombe_joueur.b.est_en_vie == 1)
             afficher_bombe(bombe_joueur, bonus_jeu.effet.actif);
         afficher_joueur(joueur, sprite_joueur);
-        if(afficher_e){
-            afficher_enemis(enemis,k); /*affiche les ennemis seulement apres le niveau 1*/
+        if (afficher_e)
+        {
+            for (j = 0; j < k; j++)
+            {
+                if (enemis[j].est_en_vie)
+                    afficher_ennemi(enemis[j], sprites_ennemis[theme_actuel]);
+            }
         }
+        afficher_hud(niveau, score, timer, police_bouton);
         if (victoire_affichee)
-            MLV_draw_text_with_font(200, 20, "VICTOIRE !", police_titre, MLV_COLOR_YELLOW);
+            MLV_draw_text_with_font(200, 300, "VICTOIRE !", police_titre, MLV_COLOR_YELLOW);
+        else if (defaite_affichee)
+            MLV_draw_text_with_font(200, 300, "DEFAITE !", police_titre, MLV_COLOR_YELLOW);
         MLV_actualise_window();
         MLV_delay_according_to_frame_rate();
     }
@@ -332,7 +412,11 @@ int main(void)
     liberer_images_bombe();
     liberer_images_explosion();
     liberer_images_trifolium();
-    liberer_images_niveau(&imgs);
+    for (i = 0; i < 3; i++)
+    {
+        liberer_images_niveau(&themes[i]);
+        liberer_images_ennemi(sprites_ennemis[i]);
+    }
     MLV_free_font(police_bouton);
     MLV_free_font(police_titre);
     if (audio_initialise)

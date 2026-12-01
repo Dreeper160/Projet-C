@@ -30,11 +30,30 @@ void rempl_lvl_1(int map[LIGNES][COLONNES])
                              0 : bloc vert
                              1 : bloc destructible
                              2 : bloc indestructible*/
-void charger_images_niveau(Images_niveau *imgs)
+
+void charger_images_niveau(Images_niveau *imgs, int n)
 {
-    imgs->sol = MLV_load_image("Ressources/Map/undertale_soil.png");
-    imgs->mur_cassable = MLV_load_image("Ressources/Map/undertale_leaf.png");
-    imgs->mur_incassable = MLV_load_image("Ressources/Map/undertale_wall.png");
+    switch (n) {
+        case 0: /* Ruins */
+            imgs->sol = MLV_load_image("Ressources/Map/undertale_soil_ruins.png");
+            imgs->mur_cassable = MLV_load_image("Ressources/Map/undertale_wall_ruins.png");
+            imgs->mur_incassable = MLV_load_image("Ressources/Map/undertale_wall_ind_ruins.png");
+            break;
+        case 1: /* Waterfall */
+            imgs->sol = MLV_load_image("Ressources/Map/undertale_soil_waterfall.png");
+            imgs->mur_cassable = MLV_load_image("Ressources/Map/undertale_wall_waterfall.png");
+            imgs->mur_incassable = MLV_load_image("Ressources/Map/undertale_wall_ind_waterfall.png");
+            break;
+        case 2: /* Snowdin */
+            imgs->sol = MLV_load_image("Ressources/Map/undertale_soil_snowdin.png");
+            imgs->mur_cassable = MLV_load_image("Ressources/Map/undertale_wall_snowdin.png");
+            imgs->mur_incassable = MLV_load_image("Ressources/Map/undertale_wall_ind_snowdin.png");
+            break;
+        default:
+            imgs->sol = NULL;
+            imgs->mur_cassable = NULL;
+            imgs->mur_incassable = NULL;
+    }
 
     if (imgs->sol != NULL) MLV_resize_image(imgs->sol, TAILLE_CASE, TAILLE_CASE);
     if (imgs->mur_cassable != NULL) MLV_resize_image(imgs->mur_cassable, TAILLE_CASE, TAILLE_CASE);

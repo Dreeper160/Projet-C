@@ -10,7 +10,7 @@ void interface_pause(MLV_Font *font_titre,MLV_Font *font_boutons){
 
     MLV_draw_text_with_font(270, 80, "Pause", font_titre, MLV_COLOR_WHITE);
 
-    for (i = 0; i < NB_MAX; i++)
+    for (i = 0; i < NB_MAX - 1; i++)
     {
         MLV_draw_adapted_text_box_with_font(
             pos_x[i], pos_y[i],
@@ -33,7 +33,7 @@ int interagir_pause(MLV_Font *font_boutons)
     char *textes[NB_MAX] = {"Continuer", "Sauvegarder", "Menu principale"};
   
 
-    for (i = 0; i < NB_MAX; i++)
+    for (i = 0; i < NB_MAX - 1; i++)
     {
         MLV_get_size_of_adapted_text_box_with_font(
             textes[i], font_boutons, INTERLIGNE, &largeur[i], &hauteur[i]);
@@ -41,7 +41,7 @@ int interagir_pause(MLV_Font *font_boutons)
 
     MLV_wait_mouse(&mx, &my);
     e = -1;
-    for (i = 0; i < NB_MAX; i++)
+    for (i = 0; i < NB_MAX - 1; i++)
     {
         if (mx >= pos_x[i] && mx <= pos_x[i] + largeur[i] && my >= pos_y[i] && my <= pos_y[i] + hauteur[i])
         {
@@ -50,5 +50,3 @@ int interagir_pause(MLV_Font *font_boutons)
     }
     return e;
 }
-
-

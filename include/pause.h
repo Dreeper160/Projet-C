@@ -14,5 +14,3 @@ void interface_pause(MLV_Font *font_titre,MLV_Font *font_boutons);
 int interagir_pause(MLV_Font *font_boutons);
 
 #endif
-
-

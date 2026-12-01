@@ -11,6 +11,13 @@ typedef enum{
     menu_pause = 4
 } Etat;
 
+typedef struct{
+    int pos_x[NB_MAX];
+    int pos_y[NB_MAX];
+    char *textes[NB_MAX];
+}menu;
+
+void initialiser_menu();
 void afficher_menu(MLV_Font *font_titre, MLV_Font *font_boutons);
 int interagir_menu(MLV_Font *font_boutons);
 
