@@ -133,6 +133,32 @@ void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
     }
 }
 
+void joueur_touche_ennemi(entite e, entite *j){
+    int rayon_x = (HAUTEUR_JOUEUR / 2) + 2;
+    int rayon_y = (LARGEUR_JOUEUR / 2) + 2;
+    float pos_x_j = j->pos.x;
+    float pos_y_j = j->pos.y;
+    float pos_x_e = e.pos.x;
+    float pos_y_e = e.pos.y;
+    float coter_gauche_j, coter_droite_j, coter_haut_j, coter_bas_j;
+    float coter_gauche_e, coter_droite_e, coter_haut_e, coter_bas_e;
+
+    coter_gauche_j = (pos_x_j - rayon_y);
+    coter_droite_j = (pos_x_j + rayon_y);
+    coter_haut_j   = (pos_y_j - rayon_x);
+    coter_bas_j    = (pos_y_j + rayon_x);
+    coter_gauche_e = (pos_x_e - rayon_y);
+    coter_droite_e = (pos_x_e + rayon_y);
+    coter_haut_e   = (pos_y_e - rayon_x);
+    coter_bas_e    = (pos_y_e + rayon_x);
+
+    if (e.est_en_vie == 1){
+        if (coter_gauche_j <= coter_droite_e && coter_droite_j >= coter_gauche_e 
+            && coter_haut_j <= coter_bas_e && coter_bas_j >= coter_haut_e)
+                j->est_en_vie = 0;
+    }
+}
+
 void liberer_images_ennemi(MLV_Image *sprite_ennemi) {
     if (sprite_ennemi != NULL) MLV_free_image(sprite_ennemi);
 }

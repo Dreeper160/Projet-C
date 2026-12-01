@@ -109,6 +109,7 @@ void deplacer_joueur(entite *j, MLV_Keyboard_button touche, int map[LIGNES][COLO
         }
     }
     else j->vitesse_anim = MLV_get_time(); /* on garde le temps actuelle si le joueur est à l'arret pour ne pas faire bugger l'animation */
+    
     /* on calcule où se trouveront les 4 bords du joueur en pixels
        on divise par TAILLE_CASE pour savoir dans quelles cases de la map ils tombent */
     coter_gauche = (futur_x - rayon_y) / TAILLE_CASE;
