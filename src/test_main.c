@@ -161,6 +161,25 @@ int main(void)
     {
         touche = MLV_KEYBOARD_NONE;
 
+         if (MLV_get_keyboard_state(MLV_KEYBOARD_ESCAPE) == MLV_PRESSED){
+            continue_p = 1;
+            MLV_clear_window(MLV_COLOR_BLACK);
+            interface_pause(police_titre,police_bouton);
+            MLV_actualise_window();
+            
+            while(continue_p){
+                etat_p = interagir_pause(police_bouton);
+                if (etat_p == Continuer)/*faudra faire l'interaction pause ptn*/{
+                    continue_p = 0;
+                }
+                else if (etat_p == Menu){
+                    printf("Ne fonctionne pas...\n");
+                }
+                
+            }
+        }
+
+
         if (MLV_get_keyboard_state(MLV_KEYBOARD_ESCAPE) == MLV_PRESSED)
         {
             continue_p = 1;
@@ -309,6 +328,7 @@ int main(void)
                 defaite_affichee = 0;
                 afficher_e = 1;
                 touche_rand = 1;
+                afficher_e = 1;
             }
         }
         else
@@ -329,6 +349,7 @@ int main(void)
                 defaite_affichee = 0;
                 afficher_e = 0;
                 touche_lvl1 = 1;
+                afficher_e = 0;
             }
         }
         else
