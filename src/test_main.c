@@ -252,8 +252,10 @@ int main(void)
         {
             for (j = 0; j < k; j++)
             {
-                if (enemis[j].est_en_vie)
+                if (enemis[j].est_en_vie){
                     deplacer_ennemi(&enemis[j], map);
+                    if (bonus_jeu.effet.actif == 0) joueur_touche_ennemi(enemis[j], &joueur);
+                }
             }
         }
 
