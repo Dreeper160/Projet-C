@@ -26,6 +26,7 @@
 /*score*/
 #define SCORE_MORT_ENNEMI 150
 #define SCORE_MUR_DETRUIT 50
+#define DUREE_PARTIE 180
 /*ressources*/
 #define FONT "Ressources/fonts/ARCADECLASSIC.TTF"
 /*

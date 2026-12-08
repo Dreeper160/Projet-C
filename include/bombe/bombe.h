@@ -14,7 +14,7 @@ typedef enum
 {
     BOMBE_MECHE,
     BOMBE_IGNITE
-    /*BOMBE_KLEE*/
+    
 } etat_bombe;
 
 typedef struct

@@ -1,3 +1,7 @@
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 199309L
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -15,6 +19,7 @@
 #include "hud.h"
 #include "pause.h"
 #include "ennemi.h"
+#include "best_score.h"
 
 int main(void)
 {
@@ -24,9 +29,14 @@ int main(void)
     int theme_actuel = 0; /* 0 = ruins, 1 = waterfall, 2 = snowdin */
     int niveau = 1;
     int score = 0;
-    int temps_max = 120;
+    int best_score[10] = {0};
+    int temps_max = DUREE_PARTIE;
     int timer;
     time_t debut_niveau = 0;
+    struct timespec debut, fin;
+    double temps_ecoule_ms;
+    double duree_image_ms = 1000.0 / 60.0;
+    int attente_ms;
     MLV_Image *sprite_joueur = NULL;
     entite joueur;
     bombe bombe_joueur;
@@ -69,7 +79,6 @@ int main(void)
     srand((unsigned int)time(NULL));
 
     MLV_create_window("Bomberman", "Bomberman", COLONNES * TAILLE_CASE, LIGNES * TAILLE_CASE);
-    MLV_change_frame_rate(60);
 
     for (i = 0; i < 3; i++)
     {
@@ -117,6 +126,7 @@ int main(void)
             theme_actuel = 0; /* Ruins pour le niveau 1 */
             niveau = 1;
             score = 0;
+            k = 0;
             afficher_e = 0;
             nb_ennemis_vivants = 0;
             victoire_affichee = 0;
@@ -127,13 +137,19 @@ int main(void)
         }
         else if (etat_jeu == charger)
         {
-            if (charger_partie(map, &joueur, 1) == 0)
+            if (charger_partie(1, map, &niveau, &joueur, enemis, &k, &timer, &theme_actuel, best_score) == 0)
             {
-                afficher_e = 0;
                 nb_ennemis_vivants = 0;
+                for (j = 0; j < k; j++)
+                {
+                    if (enemis[j].est_en_vie)
+                        nb_ennemis_vivants++;
+                }
+                afficher_e = (k > 0) ? 1 : 0;
+                score = 0;
                 victoire_affichee = 0;
                 defaite_affichee = 0;
-                debut_niveau = time(NULL);
+                debut_niveau = time(NULL) - (temps_max - timer);
                 en_menu = 0;
             }
             else
@@ -163,26 +179,9 @@ int main(void)
 
     while (!fin_jeu)
     {
+        clock_gettime(CLOCK_REALTIME, &debut);
+
         touche = MLV_KEYBOARD_NONE;
-
-         if (MLV_get_keyboard_state(MLV_KEYBOARD_ESCAPE) == MLV_PRESSED){
-            continue_p = 1;
-            MLV_clear_window(MLV_COLOR_BLACK);
-            interface_pause(police_titre,police_bouton);
-            MLV_actualise_window();
-            
-            while(continue_p){
-                etat_p = interagir_pause(police_bouton);
-                if (etat_p == Continuer)/*faudra faire l'interaction pause ptn*/{
-                    continue_p = 0;
-                }
-                else if (etat_p == Menu){
-                    printf("Ne fonctionne pas...\n");
-                }
-                
-            }
-        }
-
 
         if (MLV_get_keyboard_state(MLV_KEYBOARD_ESCAPE) == MLV_PRESSED)
         {
@@ -292,7 +291,7 @@ int main(void)
         {
             if (!touche_save)
             {
-                if (sauvegarder_partie(map, joueur, 1) == 0)
+                if (sauvegarder_partie(1, map, niveau, joueur, enemis, k, timer, theme_actuel, best_score) == 0)
                     printf("Partie sauvegardee dans saves/sauvegarde1.txt.\n");
                 touche_save = 1;
             }
@@ -306,13 +305,18 @@ int main(void)
         {
             if (!touche_load)
             {
-                if (charger_partie(map, &joueur, 1) == 0)
+                if (charger_partie(1, map, &niveau, &joueur, enemis, &k, &timer, &theme_actuel, best_score) == 0)
                 {
-                    afficher_e = 0;
                     nb_ennemis_vivants = 0;
+                    for (j = 0; j < k; j++)
+                    {
+                        if (enemis[j].est_en_vie)
+                            nb_ennemis_vivants++;
+                    }
+                    afficher_e = (k > 0) ? 1 : 0;
                     victoire_affichee = 0;
                     defaite_affichee = 0;
-                    debut_niveau = time(NULL);
+                    debut_niveau = time(NULL) - (temps_max - timer);
                 }
                 touche_load = 1;
             }
@@ -341,13 +345,13 @@ int main(void)
                 nb_ennemis_vivants = k;
                 theme_actuel = rand() % 3;
                 niveau++;
+                score = 0;
                 debut_niveau = time(NULL);
                 initialiser_joueur(&joueur, 1, 1);
                 victoire_affichee = 0;
                 defaite_affichee = 0;
                 afficher_e = 1;
                 touche_rand = 1;
-                afficher_e = 1;
             }
         }
         else
@@ -362,6 +366,8 @@ int main(void)
                 rempl_lvl_1(map);
                 theme_actuel = 0; /* Ruins pour le niveau 1 */
                 niveau = 1;
+                score = 0;
+                k = 0;
                 debut_niveau = time(NULL);
                 initialiser_joueur(&joueur, 1, 1);
                 victoire_affichee = 0;
@@ -369,7 +375,6 @@ int main(void)
                 afficher_e = 0;
                 nb_ennemis_vivants = 0;
                 touche_lvl1 = 1;
-                afficher_e = 0;
             }
         }
         else
@@ -389,7 +394,8 @@ int main(void)
                             map[i][j] = 0;
                     }
                 }
-                for (j = 0; j < k; j++) enemis[j].est_en_vie = 0;
+                for (j = 0; j < k; j++)
+                    enemis[j].est_en_vie = 0;
                 nb_ennemis_vivants = 0;
                 touche_victoire = 1;
             }
@@ -403,7 +409,10 @@ int main(void)
         {
             timer = calculer_temps_restant(debut_niveau, temps_max);
             if (verif_victoire(map, nb_ennemis_vivants) == 0)
+            {
                 victoire_affichee = 1;
+                maj_score(best_score, score);
+            }
             else if (verif_defaite(timer, joueur) == 1)
                 defaite_affichee = 1;
         }
@@ -429,7 +438,16 @@ int main(void)
         else if (defaite_affichee)
             MLV_draw_text_with_font(200, 300, "DEFAITE !", police_titre, MLV_COLOR_YELLOW);
         MLV_actualise_window();
-        MLV_delay_according_to_frame_rate();
+
+        clock_gettime(CLOCK_REALTIME, &fin);
+        temps_ecoule_ms = (fin.tv_sec - debut.tv_sec) * 1000.0 +
+                          (fin.tv_nsec - debut.tv_nsec) / 1000000.0;
+        if (temps_ecoule_ms < duree_image_ms)
+        {
+            attente_ms = (int)(duree_image_ms - temps_ecoule_ms);
+            if (attente_ms > 0)
+                MLV_wait_milliseconds(attente_ms);
+        }
     }
 
     liberer_images_joueur(sprite_joueur);
