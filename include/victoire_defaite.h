@@ -3,7 +3,7 @@
 #include "constante.h"
 #include "entite.h"
 
-int verif_victoire(int map[LIGNES][COLONNES]);
+int verif_victoire(int map[LIGNES][COLONNES], int nb_ennemi);
 int verif_defaite(int t, entite j);
 
 #endif
