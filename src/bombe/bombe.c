@@ -36,15 +36,17 @@ void liberer_images_bombe(void)
 
 void afficher_bombe(bombe bombe, int bonus_actif)
 {
-    int centre_x = bombe.b.pos.x;
-    int centre_y = bombe.b.pos.y;
+    int centre_x;
+    int centre_y;
+
     struct timespec maintenant;
     double secondes;
     int frame;
     double secondes_ignite;
     int rayon;
     MLV_Image *sprite;
-
+    centre_x = bombe.b.pos.x;
+    centre_y = bombe.b.pos.y;
     if (bombe.state == BOMBE_IGNITE)
     {
 
