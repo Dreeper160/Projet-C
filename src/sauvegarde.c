@@ -33,7 +33,6 @@ int sauvegarder_partie(Partie *p, int slot){
     fprintf(f,"%d %f %f %d %d %d\n", p->joueur.est_en_vie, p->joueur.pos.x, p->joueur.pos.y, p->joueur.direction, p->joueur.en_mouvement, p->joueur.frame_actuelle);
     fprintf(f,"%d\n", p->nb_ennemis);
     for(i = 0; i < p->nb_ennemis; i++) fprintf(f,"%d %f %f %d %d %d\n", p->ennemis[i].est_en_vie, p->ennemis[i].pos.x, p->ennemis[i].pos.y, p->ennemis[i].direction, p->ennemis[i].en_mouvement, p->ennemis[i].frame_actuelle);
-    for(i = 0; i < 10; i++) fprintf(s,"%d ",p->best_score[i]);
     fprintf(f,"%d\n", p->timer);
     for(i = 0; i < LIGNES; i++){
         for(l = 0; l < COLONNES; l++) fprintf(f,"%d ", p->map[i][l]);
@@ -77,7 +76,6 @@ int charger_partie(Partie *p, int slot){
         fscanf(f,"%d %f %f %d %d %d\n", &p->ennemis[i].est_en_vie, &p->ennemis[i].pos.x, &p->ennemis[i].pos.y, &p->ennemis[i].direction, &p->ennemis[i].en_mouvement, &p->ennemis[i].frame_actuelle);
         p->ennemis[i].vitesse_anim = MLV_get_time();
     }
-    for(i = 0; i < 10; i++) fscanf(s,"%d ", &p->best_score[i]);
     fscanf(f,"%d\n", &p->timer);
     for(i = 0; i < LIGNES; i++){
         for(j = 0; j < COLONNES; j++) fscanf(f,"%d ", &p->map[i][j]);
@@ -114,7 +112,7 @@ Sauvegarde init_interface_charger_p_sauver(void){
 }
 
 /* Ajout : affiche l'ecran de choix des 4 slots */
-int afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font *font_boutons){
+void afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font *font_boutons){
     int i;
     int w = MLV_get_window_width();
     int h = MLV_get_window_height();
@@ -141,7 +139,35 @@ int afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font *font_boutons){
             MLV_TEXT_CENTER);
     }
     MLV_actualise_window();
-    return 1;
+}
+
+void afficher_sauver(MLV_Font *font_titre, MLV_Font *font_boutons){
+    int i;
+    int w = MLV_get_window_width();
+    int h = MLV_get_window_height();
+    Sauvegarde l;
+    MLV_Image *fond;
+    l = init_interface_charger_p_sauver();
+
+    MLV_clear_window(MLV_COLOR_BLACK);
+    fond = MLV_load_image("Ressources/30CF3D99-A218-4D1E-A230-D27B0C4E1571.jpg");
+    if (fond != NULL){
+        MLV_resize_image(fond, w, h);
+        MLV_draw_image(fond, 0, 0);
+        MLV_free_image(fond);
+    }
+
+    MLV_draw_text_with_font(130, 60, "Sauvegarder", font_titre, MLV_COLOR_WHITE);
+    for (i = 0; i < NB_MAX; i++){
+        MLV_draw_adapted_text_box_with_font(
+            l.pos_x[i], l.pos_y[i],
+            l.textes[i],
+            font_boutons,
+            INTERLIGNE,
+            MLV_COLOR_WHITE, MLV_COLOR_BLACK, MLV_COLOR_WHITE,
+            MLV_TEXT_CENTER);
+    }
+    MLV_actualise_window();
 }
 
 /* Ajout : attend un clic et renvoie le numero du slot choisi */
@@ -174,4 +200,38 @@ int choisir_slot_chargement(MLV_Font *font_titre, MLV_Font *font_boutons){
     afficher_charger_p_sauver(font_titre, font_boutons);
     while (slot == -1) slot = interagir_charger_p_sauver(font_boutons);
     return slot;
+}
+
+int choisir_slot_sauvegarde(MLV_Font *font_titre, MLV_Font *font_boutons){
+    int slot = -1;
+    afficher_sauver(font_titre, font_boutons);
+    while (slot == -1) slot = interagir_charger_p_sauver(font_boutons);
+    return slot;
+}
+
+/* Lit le top 10 ; */
+int charger_best_scores(int t[]){
+    FILE *f = NULL;
+    int i;
+    for (i = 0; i < 10; i++) t[i] = 0;
+    if ((f = fopen("saves/best_score.txt", "r")) == NULL){
+        fprintf(stderr, "Erreur ouverture sauvegarde\n"); 
+        return - 1;
+    }
+    for (i = 0; i < 10; i++) fscanf(f, "%d", &t[i]);
+    fclose(f);
+    return 0;
+}
+
+int sauvegarder_best_scores(int t[]){
+    FILE *f = NULL;
+    int i;
+    if ((f = fopen("saves/best_score.txt", "w")) == NULL){
+        fprintf(stderr,"Erreur ouverture sauvegarde\n");
+        return -1;
+    }
+    for (i = 0; i < 10; i++) fprintf(f, "%d ", t[i]);
+    fprintf(f, "\n");
+    fclose(f);
+    return 0;
 }

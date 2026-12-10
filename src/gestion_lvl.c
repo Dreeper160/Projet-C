@@ -56,7 +56,6 @@ void demarrer_niveau_aleatoire(Partie *p){
     else p->afficher_e = 0;
     p->theme_actuel = rand() % 3;
     p->niveau++;
-    p->score = 0;
     p->debut_niveau = time(NULL);
     initialiser_joueur(&p->joueur, 1, 1);
 }

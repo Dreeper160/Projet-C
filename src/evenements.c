@@ -4,11 +4,14 @@
 #include "gestion_lvl.h"
 #include "bombe/bombe.h"
 #include "sauvegarde.h"
+#include "menu_du_jeu.h"
+#include "best_score.h"
 
 void gerer_pause(Partie *p, Ressources *res){
     int continue_p = 1;
     int etat_p;
     time_t debut_pause = time(NULL);
+    int slot;
     MLV_clear_window(MLV_COLOR_BLACK);
     interface_pause(res->police_titre, res->police_bouton);
     MLV_actualise_window();
@@ -19,11 +22,23 @@ void gerer_pause(Partie *p, Ressources *res){
             p->debut_niveau += time(NULL) - debut_pause;
             continue_p = 0;
         }
-        else if (etat_p == Sauvegarder) sauvegarder_partie(p, 1);
-        else if (etat_p == Menu){
-            continue_p = 0;
-            p->fin_jeu = 1;
+        else if (etat_p == Sauvegarder){
+            slot = choisir_slot_sauvegarde(res->police_titre, res->police_bouton);
+            sauvegarder_partie(p, slot);
+            /* On reaffiche l'ecran de pause, efface par l'ecran des slots */
+            MLV_clear_window(MLV_COLOR_BLACK);
+            interface_pause(res->police_titre, res->police_bouton);
+            MLV_actualise_window();
         }
+        else if (etat_p == Menu){
+            enregistrer_score(p->best_score, p->score);
+            continue_p = 0;
+            p->mtop = 1;
+        }
+    }
+    if (p->mtop == 1){
+        p->mtop = 0;
+        interagir_menu(p, res);
     }
 }
 

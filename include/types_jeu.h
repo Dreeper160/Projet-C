@@ -51,6 +51,7 @@ typedef struct {
     float duree_image_ms;
     float temps_ecoule_ms;
     int attente_ms;
+    int mtop;
 } Partie;
 
 #endif

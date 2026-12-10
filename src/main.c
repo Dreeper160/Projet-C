@@ -1,7 +1,3 @@
-#ifndef _POSIX_C_SOURCE
-#define _POSIX_C_SOURCE 199309L
-#endif
-
 #include <stdlib.h>
 #include <time.h>
 #include "types_jeu.h"
@@ -13,6 +9,7 @@
 #include "affichage.h"
 #include "menu_du_jeu.h"
 #include "pause.h"
+#include "sauvegarde.h"
 
 int main(){
     Ressources res;
@@ -21,6 +18,7 @@ int main(){
     srand(time(NULL));
     MLV_create_window("Bomberman", "Bomberman", COLONNES * TAILLE_CASE, LIGNES * TAILLE_CASE);
     charger_ressources(&res);
+    charger_best_scores(partie.best_score);
     initialiser_partie(&partie);
     interagir_menu(&partie, &res);
     while (!partie.fin_jeu){
@@ -42,18 +40,3 @@ int main(){
     MLV_free_window();
     exit(EXIT_SUCCESS);
 }
-/*
-while (! quitter) {
-Récupération du temps au début de l'image 
-clock_gettime(CLOCK_REALTIME, &debut);
-Affichage de l'image courante 
-Puis récupération d'au plus un événement de clavier par image 
-Résolution des événements 
-Mise à jour du jeu 
-Résolution des collisions 
-Récupération du temps à la fin de l'image 
-clock_gettime(CLOCK_REALTIME, &fin);
-Calcul du temps passé sur l'image courante 
-Attente si l'image a été trop rapide 
-}
-*/

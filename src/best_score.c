@@ -1,4 +1,5 @@
 #include "best_score.h"
+#include "sauvegarde.h"
 
 void maj_score(int t[], int score_actuel)
 {
@@ -19,6 +20,12 @@ void maj_score(int t[], int score_actuel)
         }
         t[i] = score_actuel;
     }
+}
+
+/* Insere le score dans le classement puis sauvegarde le fichier */
+void enregistrer_score(int t[], int score){
+    maj_score(t, score);
+    sauvegarder_best_scores(t);
 }
 
 /* Ajout : affiche le classement des 10 meilleurs scores. */
