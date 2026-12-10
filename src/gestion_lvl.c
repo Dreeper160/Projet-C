@@ -23,7 +23,6 @@ void reinitialiser_etat_niveau(Partie *p){
 void demarrer_niveau_1(Partie *p){
     rempl_lvl_1(p->map);
     reinitialiser_etat_niveau(p);
-    p->timer = p->temps_max;
     p->theme_actuel = 0; /* Theme Ruins pour le premier niveau */
     p->niveau = 1;
     p->score = 0;
@@ -41,7 +40,6 @@ void demarrer_niveau_aleatoire(Partie *p){
     int i, j, nb_souhaite;
     rempl_lvl_rand(p->map);
     reinitialiser_etat_niveau(p);
-    p->timer = p->temps_max;
     /* Placement aleatoire des ennemis sur les cases libres detectees */
     nb_cases_libres = detect_zeros(pos_x, pos_y, p->map);
     nb_souhaite = (rand() % 3) + 1;

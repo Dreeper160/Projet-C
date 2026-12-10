@@ -16,7 +16,7 @@ Le jeu utilise la bibliothèque graphique MLV pour l'affichage.
 - Animations + textures personnalisées.
 - HUD possédant un timer, le niveau actuel et le score.
 - Gestion de génération aléatoire de niveau à partir du niveau 2.
-- Système de victoire et de défaite avec écrans interactifs.
+- Système de victoire et de défaite avec écrans d'affichage.
 - Système de classement pour voir les meilleurs scores.
 
 ### Fonctionnalités personnalisées

@@ -4,7 +4,6 @@
 #include "gestion_lvl.h"
 #include "bombe/bombe.h"
 #include "sauvegarde.h"
-#include "victoire_defaite.h"
 
 void gerer_pause(Partie *p, Ressources *res){
     int continue_p = 1;
@@ -23,7 +22,7 @@ void gerer_pause(Partie *p, Ressources *res){
         else if (etat_p == Sauvegarder) sauvegarder_partie(p, 1);
         else if (etat_p == Menu){
             continue_p = 0;
-            p->retour_menu = 1;
+            p->fin_jeu = 1;
         }
     }
 }
@@ -59,28 +58,10 @@ void gerer_pose_bombe(Partie *p){
     else p->touche_bombe = 0;
 }
 
-void gerer_fin_de_partie(Partie *p, Ressources *res){
-    int etat;
-    int score;
-
-    if (p->victoire_affichee){
-        etat = interagir_v(res->police_bouton);
-        if (etat == Continuer_v){
-            score = p->score;
-            demarrer_niveau_aleatoire(p);
-            p->score = score;
-        }
-        else if (etat == Menu_principale_v) p->retour_menu = 1;
-    }
-    else if (p->defaite_affichee){
-        etat = interagir_d(res->police_bouton);
-        if (etat == Rejouer) demarrer_niveau_1(p);
-        else if (etat == Menu_principale_d) p->retour_menu = 1;
-    }
-}
 
 void gerer_raccourcis_test(Partie *p){
     if (MLV_get_keyboard_state(MLV_KEYBOARD_k) == MLV_PRESSED){
+        /* Repris de main : une seule sauvegarde par appui sur K */
         if (!p->touche_save){
             sauvegarder_partie(p, 1);
             p->touche_save = 1;
@@ -88,10 +69,8 @@ void gerer_raccourcis_test(Partie *p){
     }
     else p->touche_save = 0;
     if (MLV_get_keyboard_state(MLV_KEYBOARD_l) == MLV_PRESSED){
-        if (!p->touche_load){
-            charger_partie(p, 1);
-            p->touche_load = 1;
-        }
+        if (!p->touche_load) charger_partie(p, 1);
+        p->touche_load = 1;
     }
     else p->touche_load = 0;
     if (MLV_get_keyboard_state(MLV_KEYBOARD_r) == MLV_PRESSED){
@@ -108,6 +87,7 @@ void gerer_raccourcis_test(Partie *p){
 
 void gerer_evenements(Partie *p, Ressources *res){
     (void)res;
+    /* Ajout : la touche P force le prochain drop de trefle */
     if (MLV_get_keyboard_state(MLV_KEYBOARD_p) == MLV_PRESSED){
         if (!p->touche_bonus_force){
             p->bonus_jeu.forcer_prochain_drop = 1;

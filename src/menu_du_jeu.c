@@ -14,6 +14,7 @@ void afficher_menu(menu *m, MLV_Font *font_titre, MLV_Font *font_boutons){
     MLV_Image *fond;
 
     MLV_clear_window(MLV_COLOR_BLACK);
+    /* Ajout : fond du menu repris de main */
     fond = MLV_load_image("Ressources/30CF3D99-A218-4D1E-A230-D27B0C4E1571.jpg");
     if (fond != NULL){
         MLV_resize_image(fond, w, h);
@@ -35,25 +36,29 @@ void afficher_menu(menu *m, MLV_Font *font_titre, MLV_Font *font_boutons){
 }
 
 /* Attend un clic souris et renvoie l'etat du bouton clique (-1 si hors bouton). */
-static int detecter_clic_menu(menu *m, MLV_Font *font_boutons){
+int detecter_clic_menu(menu *m, MLV_Font *font_boutons){
     int largeur[NB_MAX], hauteur[NB_MAX];
     int mx, my, i;
     int e;
     Etat etats[NB_MAX] = {jouer, charger, meilleurs_score, quitter};
 
-    for (i = 0; i < NB_MAX; i++){
+    for (i = 0; i < NB_MAX; i++)
+    {
         MLV_get_size_of_adapted_text_box_with_font(
             m->textes[i], font_boutons, INTERLIGNE, &largeur[i], &hauteur[i]);
     }
 
     MLV_wait_mouse(&mx, &my);
     e = -1;
-    for (i = 0; i < NB_MAX; i++){
+    for (i = 0; i < NB_MAX; i++)
+    {
         if (mx >= m->pos_x[i] && mx <= m->pos_x[i] + largeur[i] &&
-            my >= m->pos_y[i] && my <= m->pos_y[i] + hauteur[i]){
+            my >= m->pos_y[i] && my <= m->pos_y[i] + hauteur[i])
+        {
             e = etats[i];
         }
     }
+
     return e;
 }
 
@@ -77,6 +82,7 @@ void interagir_menu(Partie *p, Ressources *res){
             en_menu = 0;
         }
         else if (etat_jeu == charger){
+            /* Ajout : choix du slot de chargement repris de main */
             slot = choisir_slot_chargement(res->police_titre, res->police_bouton);
             if (charger_partie(p, slot) == 0){
                 p->score = 0;
@@ -84,6 +90,7 @@ void interagir_menu(Partie *p, Ressources *res){
             }
         }
         else if (etat_jeu == meilleurs_score){
+            /* Ajout : ecran des meilleurs scores repris de main */
             interface_best_score(res->police_titre, res->police_bouton, p->best_score);
             MLV_wait_mouse(&mx, &my);
         }

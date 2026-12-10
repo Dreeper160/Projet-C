@@ -8,7 +8,7 @@ typedef enum{
     quitter = 0,
     jouer = 1,
     charger = 2,
-    meilleurs_score = 3,
+    meilleurs_score = 3, /* Ajout : remplace Options par Meilleurs Scores */
     menu_pause = 4
 } Etat;
 
@@ -18,6 +18,7 @@ typedef struct{
     char *textes[NB_MAX];
 }menu;
 
+void initialiser_menu();
 void afficher_menu(menu *m, MLV_Font *font_titre, MLV_Font *font_boutons);
 void interagir_menu(Partie *p, Ressources *res);
 

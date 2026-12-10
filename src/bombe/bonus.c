@@ -4,15 +4,17 @@ void initialiser_bonus(bonus *b)
 {
     b->trefle.visible = 0;
     b->effet.actif = 0;
-    b->forcer_prochain_drop = 0;
+    b->forcer_prochain_drop = 0; /* Ajout : aucune demande de drop forcee au depart */
 }
 int spawn_trifolium(bonus *b, int ligne, int colonne)
 {
     int drop;
 
+    /* Ajout : un seul trefle peut etre present a la fois */
     if (b->effet.actif != 0 || b->trefle.visible != 0)
         return 0;
 
+    /* Ajout : la touche P force le prochain drop, sinon tirage aleatoire */
     if (b->forcer_prochain_drop == 0)
     {
         drop = rand() % 100;
@@ -23,7 +25,7 @@ int spawn_trifolium(bonus *b, int ligne, int colonne)
     b->trefle.visible = 1;
     b->trefle.ligne = ligne;
     b->trefle.colonne = colonne;
-    b->forcer_prochain_drop = 0;
+    b->forcer_prochain_drop = 0; /* Ajout : la demande de drop force est consommee */
     clock_gettime(CLOCK_MONOTONIC, &b->trefle.apparition);
     return 1;
 }

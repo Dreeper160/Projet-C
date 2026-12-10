@@ -6,7 +6,6 @@
 #include "bombe/bombe.h"
 #include "bombe/explosion.h"
 #include "bombe/bonus.h"
-#include "victoire_defaite.h"
 #include "types_jeu.h"
 
 /* Affiche tous les ennemis encore en vie */
@@ -26,14 +25,7 @@ void afficher_jeu(Partie *p, Ressources *res){
     afficher_joueur(p->joueur, res->sprite_joueur);
     afficher_ennemis(p, res);
     afficher_hud(p->niveau, p->score, p->timer, res->police_bouton);
-
-    if (p->victoire_affichee){
-        interface_victoire(res->police_titre, res->police_bouton);
-        return;
-    }
-    if (p->defaite_affichee){
-        interface_defaite(res->police_titre, res->police_bouton);
-        return;
-    }
+    if (p->victoire_affichee) MLV_draw_text_with_font(200, 300, "VICTOIRE !", res->police_titre, MLV_COLOR_YELLOW);
+    else if (p->defaite_affichee) MLV_draw_text_with_font(200, 300, "DEFAITE !", res->police_titre, MLV_COLOR_YELLOW);
     MLV_actualise_window();
 }
