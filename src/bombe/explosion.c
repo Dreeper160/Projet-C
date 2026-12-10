@@ -19,7 +19,7 @@ void liberer_images_explosion(void)
     }
 }
 
-void executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES], bonus *bonus_jeu)
+int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES], bonus *bonus_jeu)
 {
     int rayon;
     int i, j;
@@ -65,6 +65,7 @@ void executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES
                 if (map[ligne][colonne] == 1)
                 {
                     map[ligne][colonne] = 0;
+                    nb_bloc_casser += 1;
                     spawn_trifolium(bonus_jeu, ligne, colonne);
                     bloque = 1;
                 }
@@ -73,6 +74,7 @@ void executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES
     }
     exp->active = 1;
     clock_gettime(CLOCK_MONOTONIC, &exp->temps_apparition);
+    return nb_bloc_casser;
 }
 
 void afficher_explosion(const explosion *exp)
@@ -124,25 +126,25 @@ void afficher_explosion(const explosion *exp)
     }
 }
 
-int joueur_touche_explosion(const explosion *exp, const entite *joueur)
+int entite_touche_explosion(const explosion *exp, const entite *e)
 {
-    int ligne_joueur;
-    int colonne_joueur;
+    int ligne_entite;
+    int colonne_entite;
     int i;
     int touche;
 
     touche = 0;
 
-    if (exp->active == 0 || joueur->est_en_vie == 0)
+    if (exp->active == 0 || e->est_en_vie == 0)
         return 0;
 
-    ligne_joueur = (int)(joueur->pos.y / TAILLE_CASE);
-    colonne_joueur = (int)(joueur->pos.x / TAILLE_CASE);
+    ligne_entite = (int)(e->pos.y / TAILLE_CASE);
+    colonne_entite = (int)(e->pos.x / TAILLE_CASE);
 
     for (i = 0; i < exp->nb_cases; i++)
     {
-        if (exp->cases[i].ligne == ligne_joueur &&
-            exp->cases[i].colonne == colonne_joueur)
+        if (exp->cases[i].ligne == ligne_entite &&
+            exp->cases[i].colonne == colonne_entite)
         {
             touche = 1;
         }
