@@ -9,7 +9,6 @@
 int sauvegarder_partie(Partie *p, int slot){
     int i, l;
     FILE *f = NULL;
-    FILE *s = NULL;
     char *fichiers[4] = {
         "saves/sauvegarde1.txt",
         "saves/sauvegarde2.txt",
@@ -21,35 +20,32 @@ int sauvegarder_partie(Partie *p, int slot){
         fprintf(stderr, "Erreur numéro de sauvegarde impossible\n");
         return -1;
     }
+    if (sauvegarder_best_scores(p->best_score) != 0) {
+        fprintf(stderr, "Erreur ouverture sauvegarde des scores\n");
+        return -1;
+    }
     if ((f = fopen(fichiers[slot - 1], "w")) == NULL) {
         fprintf(stderr, "Erreur ouverture sauvegarde\n");
         return -1;
     }
-    if ((s = fopen("saves/best_score.txt", "w")) == NULL) {
-        fprintf(stderr, "Erreur ouverture sauvegarde\n");
-        fclose(f);
-        return -1;
+    fprintf(f, "%d %f %f %d %d %d\n", p->joueur.est_en_vie, p->joueur.pos.x, p->joueur.pos.y, p->joueur.direction, p->joueur.en_mouvement, p->joueur.frame_actuelle);
+    fprintf(f, "%d\n", p->nb_ennemis);
+    for (i = 0; i < p->nb_ennemis; i++)
+        fprintf(f, "%d %f %f %d %d %d\n", p->ennemis[i].est_en_vie, p->ennemis[i].pos.x, p->ennemis[i].pos.y, p->ennemis[i].direction, p->ennemis[i].en_mouvement, p->ennemis[i].frame_actuelle);
+    fprintf(f, "%d\n", p->timer);
+    for (i = 0; i < LIGNES; i++){
+        for (l = 0; l < COLONNES; l++) fprintf(f, "%d ", p->map[i][l]);
+        fprintf(f, "\n");
     }
-    fprintf(f,"%d %f %f %d %d %d\n", p->joueur.est_en_vie, p->joueur.pos.x, p->joueur.pos.y, p->joueur.direction, p->joueur.en_mouvement, p->joueur.frame_actuelle);
-    fprintf(f,"%d\n", p->nb_ennemis);
-    for(i = 0; i < p->nb_ennemis; i++) fprintf(f,"%d %f %f %d %d %d\n", p->ennemis[i].est_en_vie, p->ennemis[i].pos.x, p->ennemis[i].pos.y, p->ennemis[i].direction, p->ennemis[i].en_mouvement, p->ennemis[i].frame_actuelle);
-    for(i = 0; i < 10; i++) fprintf(s,"%d ",p->best_score[i]);
-    fprintf(f,"%d\n", p->timer);
-    for(i = 0; i < LIGNES; i++){
-        for(l = 0; l < COLONNES; l++) fprintf(f,"%d ", p->map[i][l]);
-        fprintf(f,"\n");
-    }
-    fprintf(f,"%d\n", p->niveau);
-    fprintf(f,"%d\n", p->theme_actuel);
+    fprintf(f, "%d\n", p->niveau);
+    fprintf(f, "%d\n", p->theme_actuel);
     fclose(f);
-    fclose(s);
     return 0;
 }
 
 int charger_partie(Partie *p, int slot){
     int i, j;
     FILE *f = NULL;
-    FILE *s = NULL;
     char *fichiers[4] = {
         "saves/sauvegarde1.txt",
         "saves/sauvegarde2.txt",
@@ -65,35 +61,124 @@ int charger_partie(Partie *p, int slot){
         fprintf(stderr, "Erreur ouverture sauvegarde\n");
         return -1;
     }
-    if ((s = fopen("saves/best_score.txt", "r")) == NULL) {
-        fprintf(stderr, "Erreur ouverture sauvegarde\n");
-        fclose(f);
-        return -1;
-    }
-    fscanf(f,"%d %f %f %d %d %d\n", &p->joueur.est_en_vie, &p->joueur.pos.x, &p->joueur.pos.y, &p->joueur.direction, &p->joueur.en_mouvement, &p->joueur.frame_actuelle);
+    fscanf(f, "%d %f %f %d %d %d\n", &p->joueur.est_en_vie, &p->joueur.pos.x, &p->joueur.pos.y, &p->joueur.direction, &p->joueur.en_mouvement, &p->joueur.frame_actuelle);
     p->joueur.vitesse_anim = MLV_get_time();
-    fscanf(f,"%d",&p->nb_ennemis);
-    for(i = 0; i < p->nb_ennemis; i++) {
-        fscanf(f,"%d %f %f %d %d %d\n", &p->ennemis[i].est_en_vie, &p->ennemis[i].pos.x, &p->ennemis[i].pos.y, &p->ennemis[i].direction, &p->ennemis[i].en_mouvement, &p->ennemis[i].frame_actuelle);
+    fscanf(f, "%d", &p->nb_ennemis);
+    for (i = 0; i < p->nb_ennemis; i++) {
+        fscanf(f, "%d %f %f %d %d %d\n", &p->ennemis[i].est_en_vie, &p->ennemis[i].pos.x, &p->ennemis[i].pos.y, &p->ennemis[i].direction, &p->ennemis[i].en_mouvement, &p->ennemis[i].frame_actuelle);
         p->ennemis[i].vitesse_anim = MLV_get_time();
     }
-    for(i = 0; i < 10; i++) fscanf(s,"%d ", &p->best_score[i]);
-    fscanf(f,"%d\n", &p->timer);
-    for(i = 0; i < LIGNES; i++){
-        for(j = 0; j < COLONNES; j++) fscanf(f,"%d ", &p->map[i][j]);
+    fscanf(f, "%d\n", &p->timer);
+    for (i = 0; i < LIGNES; i++){
+        for (j = 0; j < COLONNES; j++) fscanf(f, "%d ", &p->map[i][j]);
     }
-    fscanf(f,"%d\n", &p->niveau);
-    fscanf(f,"%d\n", &p->theme_actuel);
+    fscanf(f, "%d\n", &p->niveau);
+    fscanf(f, "%d\n", &p->theme_actuel);
+    fclose(f);
 
+    charger_best_scores(p->best_score);
     reinitialiser_etat_niveau(p);
+    p->retour_menu = 0;
 
     /* Recompte des ennemis vivants */
     p->nb_ennemis_vivants = 0;
     for (i = 0; i < p->nb_ennemis; i++) if (p->ennemis[i].est_en_vie) p->nb_ennemis_vivants++;
-    if(p->nb_ennemis > 0) p->afficher_e = 1;
+    if (p->nb_ennemis > 0) p->afficher_e = 1;
     else p->afficher_e = 0;
-    p->debut_niveau = time(NULL) - (p->temps_max - p->timer); /* Soustrait le temps deja ecoule (temps_max - timer) pour reprendre le chrono sans le reinitialiser */
-    fclose(f);
+    p->debut_niveau = time(NULL) - (p->temps_max - p->timer);
+    return 0;
+}
+
+Sauvegarde init_interface_charger_p_sauver(void){
+    Sauvegarde t;
+    int i;
+    int pos_x[NB_MAX] = {180, 380, 180, 380};
+    int pos_y[NB_MAX] = {180, 180, 400, 400};
+    char *textes[NB_MAX] = {"Slot 1", "Slot 2", "Slot 3", "Slot 4"};
+    for (i = 0; i < NB_MAX; i++){
+        t.pos_x[i] = pos_x[i];
+        t.pos_y[i] = pos_y[i];
+        t.textes[i] = textes[i];
+    }
+    return t;
+}
+
+int afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font *font_boutons){
+    int i;
+    int w = MLV_get_window_width();
+    int h = MLV_get_window_height();
+    Sauvegarde l;
+    MLV_Image *fond;
+    l = init_interface_charger_p_sauver();
+
+    MLV_clear_window(MLV_COLOR_BLACK);
+    fond = MLV_load_image("Ressources/30CF3D99-A218-4D1E-A230-D27B0C4E1571.jpg");
+    if (fond != NULL){
+        MLV_resize_image(fond, w, h);
+        MLV_draw_image(fond, 0, 0);
+        MLV_free_image(fond);
+    }
+
+    MLV_draw_text_with_font(150, 60, "Charger Partie", font_titre, MLV_COLOR_WHITE);
+
+    for (i = 0; i < NB_MAX; i++){
+        MLV_draw_adapted_text_box_with_font(
+            l.pos_x[i], l.pos_y[i],
+            l.textes[i],
+            font_boutons,
+            INTERLIGNE,
+            MLV_COLOR_WHITE, MLV_COLOR_BLACK, MLV_COLOR_WHITE,
+            MLV_TEXT_CENTER);
+    }
+    MLV_actualise_window();
+    return 1;
+}
+
+int interagir_charger_p_sauver(MLV_Font *font_boutons){
+    int largeur[NB_MAX], hauteur[NB_MAX];
+    int mx, my, i;
+    int e;
+    Slot slots[NB_MAX] = {Slot_1, Slot_2, Slot_3, Slot_4};
+    Sauvegarde l;
+    l = init_interface_charger_p_sauver();
+
+    for (i = 0; i < NB_MAX; i++){
+        MLV_get_size_of_adapted_text_box_with_font(
+            l.textes[i], font_boutons, INTERLIGNE, &largeur[i], &hauteur[i]);
+    }
+
+    MLV_wait_mouse(&mx, &my);
+    e = -1;
+    for (i = 0; i < NB_MAX; i++){
+        if (mx >= l.pos_x[i] && mx <= l.pos_x[i] + largeur[i] && my >= l.pos_y[i] && my <= l.pos_y[i] + hauteur[i]){
+            e = slots[i];
+        }
+    }
+    return e;
+}
+
+int choisir_slot_chargement(MLV_Font *font_titre, MLV_Font *font_boutons){
+    int slot = -1;
+    afficher_charger_p_sauver(font_titre, font_boutons);
+    while (slot == -1) slot = interagir_charger_p_sauver(font_boutons);
+    return slot;
+}
+
+void charger_best_scores(int t[]){
+    int i;
+    FILE *s = fopen("saves/best_score.txt", "r");
+    if (s == NULL) return;
+    for (i = 0; i < 10; i++){
+        if (fscanf(s, "%d", &t[i]) != 1) t[i] = 0;
+    }
+    fclose(s);
+}
+
+int sauvegarder_best_scores(int t[]){
+    int i;
+    FILE *s = fopen("saves/best_score.txt", "w");
+    if (s == NULL) return -1;
+    for (i = 0; i < 10; i++) fprintf(s, "%d ", t[i]);
     fclose(s);
     return 0;
 }

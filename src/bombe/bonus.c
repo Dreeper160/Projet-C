@@ -4,23 +4,28 @@ void initialiser_bonus(bonus *b)
 {
     b->trefle.visible = 0;
     b->effet.actif = 0;
+    b->forcer_prochain_drop = 0;
 }
 int spawn_trifolium(bonus *b, int ligne, int colonne)
 {
     int drop;
-    if (b->effet.actif == 0 && b->trefle.visible == 0)
+
+    if (b->effet.actif != 0 || b->trefle.visible != 0)
+        return 0;
+
+    if (b->forcer_prochain_drop == 0)
     {
         drop = rand() % 100;
-        if (drop < TAUX_DE_DROP)
-        {
-            b->trefle.visible = 1;
-            b->trefle.ligne = ligne;
-            b->trefle.colonne = colonne;
-            clock_gettime(CLOCK_MONOTONIC, &b->trefle.apparition);
-            return 1; /* le trefle a spawn */
-        }
+        if (drop >= TAUX_DE_DROP)
+            return 0;
     }
-    return 0; /*le trèdfle n'a pas réussit à spawn */
+
+    b->trefle.visible = 1;
+    b->trefle.ligne = ligne;
+    b->trefle.colonne = colonne;
+    b->forcer_prochain_drop = 0;
+    clock_gettime(CLOCK_MONOTONIC, &b->trefle.apparition);
+    return 1;
 }
 int ramasser_trifolium(bonus *b, const entite *joueur)
 {

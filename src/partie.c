@@ -34,6 +34,8 @@ void initialiser_partie(Partie *p){
     p->touche_rand = 0;
     p->touche_lvl1 = 0;
     p->touche_victoire = 0;
+    p->touche_bonus_force = 0;
+    p->retour_menu = 0;
     p->duree_image_ms = 1000.0 / 60.0;
 }
 

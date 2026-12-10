@@ -42,6 +42,7 @@ typedef struct {
     int victoire_affichee;
     int defaite_affichee;
     int fin_jeu;
+    int retour_menu;
     MLV_Keyboard_button touche_deplacement;
     int touche_bombe;           /* Verrous anti-rebond pour les touches */
     int touche_save;
@@ -49,6 +50,7 @@ typedef struct {
     int touche_rand;
     int touche_lvl1;
     int touche_victoire;
+    int touche_bonus_force;
     float duree_image_ms;
     float temps_ecoule_ms;
     int attente_ms;

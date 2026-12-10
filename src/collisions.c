@@ -48,6 +48,7 @@ void verifier_conditions_fin(Partie *p){
         if (verif_victoire(p->map, p->nb_ennemis_vivants) == 0){
             p->victoire_affichee = 1;
             maj_score(p->best_score, p->score);
+            sauvegarder_best_scores(p->best_score);
         }
         else if (verif_defaite(p->timer, p->joueur) == 1) p->defaite_affichee = 1;
     }

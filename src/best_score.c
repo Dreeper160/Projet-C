@@ -14,3 +14,16 @@ void maj_score(int t[], int score_actuel){
         t[i] = score_actuel;
     }
 }
+
+void interface_best_score(MLV_Font *font_titre, MLV_Font *font_boutons, int t[]){
+    int i, x = 200, y = 160, nb = 1;
+    MLV_clear_window(MLV_COLOR_BLACK);
+    MLV_draw_text_with_font(120, 20, "Meilleurs  Scores", font_titre, MLV_COLOR_WHITE);
+    for (i = 0; i < 9; i++){
+        MLV_draw_text_with_font(x, y, "-%d                                               Score : %d", font_boutons, MLV_COLOR_WHITE, nb, t[i]);
+        y += 40;
+        nb++;
+    }
+    MLV_draw_text_with_font(x, y, "-10                                           Score : %d", font_boutons, MLV_COLOR_WHITE, t[9]);
+    MLV_actualise_window();
+}
