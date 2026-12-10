@@ -9,7 +9,7 @@ Le jeu utilise la bibliothèque graphique MLV pour l'affichage.
 ### Fonctionalités classiques/obligatoires
 - Pose de bombe avec un timer modulable en une macro.
 - Propagation des explosions.
-- Capacité du jeu a pouvoir se lancer en l'absence des ressources nécessaire. (Les textures sont remplacées par des formes génériques de la bibliotheque MLV ).
+- Capacité du jeu a pouvoir se lancer en l'absence des ressources nécessaire. (Les textures sont remplacées par des formes génériques de la bibliotheque MLV).
 - Deplacement du joueur en 4 directions sur une grille.
 - Menu Principal fonctionnel.
 - Gestion de sauvegarde et de Chargement de partie.
