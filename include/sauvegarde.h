@@ -20,8 +20,12 @@ typedef enum{
 } Slot;
 
 Sauvegarde init_interface_charger_p_sauver(void);
-int afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font *font_boutons);
+void afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font *font_boutons);
+void afficher_sauver(MLV_Font *font_titre, MLV_Font *font_boutons);
 int interagir_charger_p_sauver(MLV_Font *font_boutons);
 int choisir_slot_chargement(MLV_Font *font_titre, MLV_Font *font_boutons);
+int choisir_slot_sauvegarde(MLV_Font *font_titre, MLV_Font *font_boutons);
+int charger_best_scores(int t[]);
+int sauvegarder_best_scores(int t[]);
 
 #endif

@@ -8,7 +8,6 @@
 
 void initialiser_partie(Partie *p){
     int i;
-    for (i = 0; i < 10; i++) p->best_score[i] = 0;
     p->theme_actuel = 0;
     p->niveau = 1;
     p->score = 0;
@@ -36,6 +35,7 @@ void initialiser_partie(Partie *p){
     p->touche_victoire = 0;
     p->touche_bonus_force = 0; /* Ajout : verrou anti-rebond de la touche P */
     p->duree_image_ms = 1000.0 / 60.0;
+    p->mtop = 0;
 }
 
 /* Met a jour la bombe, son explosion et la duree du bonus actif */
