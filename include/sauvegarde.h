@@ -1,9 +1,11 @@
 #ifndef _SAUVEGARDE_H_
 #define _SAUVEGARDE_H_
-#include <stdio.h>
-#include "constante.h"
-#include "entite.h"
+#include "types_jeu.h"
 
+int sauvegarder_partie(Partie *p, int slot);
+int charger_partie(Partie *p, int slot);
+
+/* Ajout : interface de choix des 4 slots, reprise de main */
 typedef struct {
     int pos_x[NB_MAX];
     int pos_y[NB_MAX];
@@ -17,11 +19,9 @@ typedef enum{
     Slot_4 = 4
 } Slot;
 
-int sauvegarder_partie(int nb, int map[LIGNES][COLONNES], int nb_lvl, entite j, entite e[], int nb_ennemi, int timer, int theme_actuel, int best_score[]);
-int charger_partie(int nb, int map[LIGNES][COLONNES], int *nb_lvl, entite *j, entite e[], int *nb_ennemi, int *timer, int *theme_actuel, int best_score[]);
-Sauvegarde init_interface_charger_p_sauver();
-int afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font* font_boutons);
+Sauvegarde init_interface_charger_p_sauver(void);
+int afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font *font_boutons);
 int interagir_charger_p_sauver(MLV_Font *font_boutons);
-void boucle_aff(MLV_Font *font_titre, MLV_Font *font_boutons);
+int choisir_slot_chargement(MLV_Font *font_titre, MLV_Font *font_boutons);
 
 #endif

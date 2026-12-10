@@ -1,6 +1,6 @@
 #include "constante.h"
 #include "bombe.h"
-/*La prof nous donne le droit de le faire mais que notre groupe*/
+
 static MLV_Image *sprite_bombe = NULL;
 static MLV_Image *sprite_bombe_bonus = NULL;
 static MLV_Image *sprite_bombe_ignite = NULL;
@@ -36,9 +36,8 @@ void liberer_images_bombe(void)
 
 void afficher_bombe(bombe bombe, int bonus_actif)
 {
-    int centre_x;
-    int centre_y;
-
+    int centre_x = bombe.b.pos.x;
+    int centre_y = bombe.b.pos.y;
     struct timespec maintenant;
     double secondes;
     int frame;
@@ -46,8 +45,6 @@ void afficher_bombe(bombe bombe, int bonus_actif)
     int rayon;
     MLV_Image *sprite;
 
-    centre_x = bombe.b.pos.x;
-    centre_y = bombe.b.pos.y;
     if (bombe.state == BOMBE_IGNITE)
     {
 
@@ -137,8 +134,7 @@ int bombe_expiree(bombe *b)
     struct timespec now;
     double secondes;
     double secondes_ignite;
-    int disparaitre;
-    disparaitre = 0;
+
     clock_gettime(CLOCK_MONOTONIC, &now);
     /*Les nano secondes passé sont utilisé pour L'EXACTITUDE de du calcul de secondes passé pour eviter les bypass*/
     secondes = (now.tv_sec - b->temps_pose.tv_sec) + (now.tv_nsec - b->temps_pose.tv_nsec) / 1e9;
@@ -158,8 +154,7 @@ int bombe_expiree(bombe *b)
         {
             b->b.est_en_vie = 0;
             b->state = BOMBE_MECHE;
-            disparaitre = 1;
-            return disparaitre;
+            return 1;
         }
     }
 

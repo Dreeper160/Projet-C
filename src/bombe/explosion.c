@@ -1,8 +1,11 @@
 #include "explosion.h"
 #include "bonus.h"
-
+#define HAUT 0
+#define BAS 1
+#define GAUCHE 2
+#define DROITE 3
 #define FRAMES_EXPLOSION 12
-#define T_DIR_MAX 4
+
 static MLV_Image *sprite_explosion = NULL;
 
 void charger_images_explosion(void)
@@ -24,18 +27,18 @@ int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES]
     int rayon;
     int i, j;
     int bloque;
-    int ligne, colonne;
-    int nb_bloc_casser;
-    int centre_ligne, centre_colonne;
-    int nb_bloc_casser;
-    int delta_ligne[T_DIR_MAX] = {-1, 1, 0, 0};
-    int delta_colonne[T_DIR_MAX] = {0, 0, -1, 1};
-
-    centre_ligne = (int)(b->b.pos.y / TAILLE_CASE);
-    centre_colonne = (int)(b->b.pos.x / TAILLE_CASE);
+    int nb_bloc_casser = 0;
     rayon = b->rayon;
-    nb_bloc_casser = 0;
-
+    int ligne, colonne;
+    int centre_ligne = (int)(b->b.pos.y / TAILLE_CASE);
+    int centre_colonne = (int)(b->b.pos.x / TAILLE_CASE);
+    /**
+     * chaque direction est representé par un nombre si possible un jour je ferai mieux
+     * haut : 0
+     * bas : 1
+     * gauche : 2
+     * droite: 3
+     */
     exp->nb_cases = 0;
 
     /* Ajoute le centre une seule fois */
@@ -43,34 +46,45 @@ int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES]
     exp->cases[exp->nb_cases].colonne = centre_colonne;
     exp->nb_cases++;
 
-    bloque = 0;
-    for (j = 0; j < T_DIR_MAX; j++)
+    for (j = 0; j < 4; j++)
     {
         bloque = 0;
-
         for (i = 1; i <= rayon && bloque == 0; i++)
         {
-            ligne = centre_ligne + delta_ligne[j] * i;
-            colonne = centre_colonne + delta_colonne[j] * i;
+            ligne = centre_ligne;
+            colonne = centre_colonne;
 
-            if (ligne < 0 || ligne >= LIGNES ||
-                colonne < 0 || colonne >= COLONNES ||
-                map[ligne][colonne] == 2)
+            if (j == HAUT)
+                ligne -= i;
+
+            else if (j == BAS)
+                ligne += i;
+            else if (j == GAUCHE)
+                colonne -= i;
+            else if (j == DROITE)
+                colonne += i;
+
+            if (ligne < 0 || ligne >= LIGNES || colonne < 0 || colonne >= COLONNES)
+            {
+                bloque = 1;
+            }
+            else if (map[ligne][colonne] == 2)
             {
                 bloque = 1;
             }
             else
             {
+                /* Cette case est touchée */
                 exp->cases[exp->nb_cases].ligne = ligne;
                 exp->cases[exp->nb_cases].colonne = colonne;
                 exp->nb_cases++;
 
                 if (map[ligne][colonne] == 1)
+
                 {
                     map[ligne][colonne] = 0;
                     nb_bloc_casser += 1;
                     spawn_trifolium(bonus_jeu, ligne, colonne);
-                    bloque = 1;
                 }
             }
         }
@@ -139,7 +153,7 @@ int entite_touche_explosion(const explosion *exp, const entite *e)
     touche = 0;
 
     if (exp->active == 0 || e->est_en_vie == 0)
-        return touche;
+        return 0;
 
     ligne_entite = (int)(e->pos.y / TAILLE_CASE);
     colonne_entite = (int)(e->pos.x / TAILLE_CASE);

@@ -2,12 +2,13 @@
 #define _MENU_DU_JEU_H_
 #include <MLV/MLV_all.h>
 #include "constante.h"
+#include "types_jeu.h"
 
 typedef enum{
     quitter = 0,
     jouer = 1,
     charger = 2,
-    meilleurs_score = 3,
+    meilleurs_score = 3, /* Ajout : remplace Options par Meilleurs Scores */
     menu_pause = 4
 } Etat;
 
@@ -17,8 +18,8 @@ typedef struct{
     char *textes[NB_MAX];
 }menu;
 
-menu initialiser_menu();
-void afficher_menu(MLV_Font *font_titre, MLV_Font *font_boutons);
-int interagir_menu(MLV_Font *font_boutons);
+void initialiser_menu();
+void afficher_menu(menu *m, MLV_Font *font_titre, MLV_Font *font_boutons);
+void interagir_menu(Partie *p, Ressources *res);
 
 #endif

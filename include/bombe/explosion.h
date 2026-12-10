@@ -1,6 +1,5 @@
 #ifndef _EXPLOSION_H
 #define _EXPLOSION_H
-#define DUREE_EXPLOSION 0.5 /** Durée d'affichage, en secondes. */
 #include "entite.h"
 #include <time.h>
 #include "bombe.h"
@@ -22,6 +21,13 @@ typedef struct
     int active;                              /** Indique si l'explosion est encore active. */
     struct timespec temps_apparition;        /** Heure d'apparition, avec CLOCK_MONOTONIC. */
 } explosion;
+/**
+ * @brief
+ *
+ * @param exp
+ * @param b
+ * @param map
+ */
 void charger_images_explosion(void);
 void liberer_images_explosion(void);
 int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES], bonus *bonus_jeu);
