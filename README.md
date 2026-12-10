@@ -21,8 +21,9 @@ Le jeu utilise la bibliothèque graphique MLV pour l'affichage.
 --- 
 ### Calcul du score
  50 = mur cassable détruit
- 
+
  150 = ennemi tué
+ 
 
 ### Fonctionnalités personnalisées
 - Thème du jeu : Undertale de Toby Fox.
