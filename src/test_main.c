@@ -62,6 +62,7 @@ int main(void)
     int afficher_e = 0;
     int pos_x[LIGNES * COLONNES];
     int pos_y[LIGNES * COLONNES];
+    int mx, my;
     explosion explosion_joueur;
     MLV_Keyboard_button touche;
     MLV_Font *police_bouton;
@@ -137,29 +138,14 @@ int main(void)
         }
         else if (etat_jeu == charger)
         {
-            if (charger_partie(1, map, &niveau, &joueur, enemis, &k, &timer, &theme_actuel, best_score) == 0)
-            {
-                nb_ennemis_vivants = 0;
-                for (j = 0; j < k; j++)
-                {
-                    if (enemis[j].est_en_vie)
-                        nb_ennemis_vivants++;
-                }
-                afficher_e = (k > 0) ? 1 : 0;
-                score = 0;
-                victoire_affichee = 0;
-                defaite_affichee = 0;
-                debut_niveau = time(NULL) - (temps_max - timer);
-                en_menu = 0;
-            }
-            else
-            {
-                fprintf(stderr, "Impossible de charger la sauvegarde 1.\n");
-            }
+            boucle_aff(police_titre, police_bouton);
+
         }
-        else if (etat_jeu == options)
+        else if (etat_jeu == meilleurs_score)
         {
-            fprintf(stderr, "Le menu Options n'est pas encore implemente.\n");
+            interface_best_score(police_titre,police_bouton, best_score);
+            MLV_actualise_window();
+            MLV_wait_mouse(&mx, &my);
         }
         else if (etat_jeu == quitter)
         {
@@ -412,6 +398,7 @@ int main(void)
             {
                 victoire_affichee = 1;
                 maj_score(best_score, score);
+                
             }
             else if (verif_defaite(timer, joueur) == 1)
                 defaite_affichee = 1;
@@ -434,9 +421,9 @@ int main(void)
         }
         afficher_hud(niveau, score, timer, police_bouton);
         if (victoire_affichee)
-            MLV_draw_text_with_font(200, 300, "VICTOIRE !", police_titre, MLV_COLOR_YELLOW);
+            interface_victoire(police_titre,police_bouton);
         else if (defaite_affichee)
-            MLV_draw_text_with_font(200, 300, "DEFAITE !", police_titre, MLV_COLOR_YELLOW);
+            interface_defaite(police_titre,police_bouton);
         MLV_actualise_window();
 
         clock_gettime(CLOCK_REALTIME, &fin);

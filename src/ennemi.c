@@ -68,12 +68,13 @@ void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
     int rayon_y = (LARGEUR_JOUEUR / 2) + 2;
     int coter_gauche, coter_droite, coter_haut, coter_bas;
     int direction, essai;
+    int res=0;
     int max_frames = 4; /* correspond au nb d'image dans le sprite */
     /* on réinitialise le mouvement pour que le joueur s'arrête si on ne touche à rien */
     e->en_mouvement = 0;
     direction = e->direction;
 
-    for (essai = 0; essai < 4; essai++)
+    for (essai = 0; essai < 4 && res==0; essai++)
     {
         futur_x = e->pos.x;
         futur_y = e->pos.y;
@@ -126,7 +127,7 @@ void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
             e->pos.y = futur_y;
             e->direction = direction;
             e->en_mouvement = 1;
-            return;
+            res = 1;
         }
 
         direction = rand() % 4;
