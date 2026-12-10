@@ -47,6 +47,7 @@ int main(void)
     int etat_jeu = quitter;
     int etat_p;
     int touche_bombe = 0;
+    int touche_bonus_force = 0;
     int touche_save = 0;
     int touche_load = 0;
     int touche_rand = 0;
@@ -158,7 +159,7 @@ int main(void)
     {
         MLV_init_audio();
         audio_initialise = 1;
-        musique_bonus = MLV_load_music("Ressources/sounds/Yu-Peng_Chen_HOYO-MiX_-_Let_s_Go_Crimson_Knight.mp3");
+        musique_bonus = MLV_load_music("Ressources/sounds/Yu-Peng_Chen_HOYO-MiX_-_Let_s_Go_Crimson_Knight.ogg");
         if (musique_bonus == NULL)
             fprintf(stderr, "Impossible de charger la musique du bonus; la partie continue sans musique.\n");
     }
@@ -209,6 +210,19 @@ int main(void)
                  MLV_get_keyboard_state(MLV_KEYBOARD_d) == MLV_PRESSED)
         {
             touche = MLV_KEYBOARD_RIGHT;
+        }
+
+        if (MLV_get_keyboard_state(MLV_KEYBOARD_p) == MLV_PRESSED)
+        {
+            if (!touche_bonus_force)
+            {
+                bonus_jeu.forcer_prochain_drop = 1;
+                touche_bonus_force = 1;
+            }
+        }
+        else
+        {
+            touche_bonus_force = 0;
         }
 
         deplacer_joueur(&joueur, touche, map);

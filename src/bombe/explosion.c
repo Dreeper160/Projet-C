@@ -27,6 +27,7 @@ int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES]
     int ligne, colonne;
     int nb_bloc_casser;
     int centre_ligne, centre_colonne;
+    int nb_bloc_casser;
     int delta_ligne[T_DIR_MAX] = {-1, 1, 0, 0};
     int delta_colonne[T_DIR_MAX] = {0, 0, -1, 1};
 
@@ -138,7 +139,7 @@ int entite_touche_explosion(const explosion *exp, const entite *e)
     touche = 0;
 
     if (exp->active == 0 || e->est_en_vie == 0)
-        return 0;
+        return touche;
 
     ligne_entite = (int)(e->pos.y / TAILLE_CASE);
     colonne_entite = (int)(e->pos.x / TAILLE_CASE);
