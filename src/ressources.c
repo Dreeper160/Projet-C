@@ -14,8 +14,6 @@ int charger_ressources(Ressources *res)
     res->sprite_joueur = NULL;
     res->police_bouton = NULL;
     res->police_titre = NULL;
-    res->musique_bonus = NULL;
-    res->audio_initialise = 0;
     for (i = 0; i < 3; i++)
     {
         res->sprites_ennemis[i] = NULL;
@@ -37,18 +35,6 @@ int charger_ressources(Ressources *res)
     return 0;
 }
 
-void initialiser_audio(Ressources *res)
-{
-    if (res->audio_initialise)
-        return;
-    MLV_init_audio();
-    res->audio_initialise = 1;
-    res->musique_bonus = MLV_load_music(
-        "Ressources/sounds/Yu-Peng_Chen_HOYO-MiX_-_Let_s_Go_Crimson_Knight.ogg");
-    if (res->musique_bonus == NULL)
-        fprintf(stderr, "Impossible de charger la musique du bonus; partie sans musique.\n");
-}
-
 void liberer_ressources(Ressources *res)
 {
     int i;
@@ -64,14 +50,5 @@ void liberer_ressources(Ressources *res)
     {
         liberer_images_niveau(&res->themes[i]);
         liberer_images_ennemi(res->sprites_ennemis[i]);
-    }
-    if (res->audio_initialise)
-    {
-        if (res->musique_bonus != NULL)
-        {
-            MLV_stop_music();
-            MLV_free_music(res->musique_bonus);
-        }
-        MLV_free_audio();
     }
 }

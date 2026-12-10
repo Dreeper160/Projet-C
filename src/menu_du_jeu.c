@@ -100,6 +100,4 @@ void interagir_menu(Partie *p, Ressources *res){
         }
     }
 
-    if (!p->fin_jeu)
-        initialiser_audio(res);
 }
