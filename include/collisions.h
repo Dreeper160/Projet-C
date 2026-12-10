@@ -3,6 +3,6 @@
 #include "types_jeu.h"
 
 /* Resout les collisions (bonus, explosions, ennemis) et verifie victoire/defaite. */
-void resoudre_collisions(Partie *p, Ressources *res);
+void resoudre_collisions(Partie *p);
 
 #endif
