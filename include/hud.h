@@ -5,7 +5,5 @@
 #include <time.h>
 
 void afficher_hud(int lvl, int score, int timer, MLV_Font *font_hud);
-int calculer_temps_restant(time_t debut_niveau, int duree_max);
-
 
 #endif

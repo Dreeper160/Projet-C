@@ -1,5 +1,5 @@
-#ifndef _ENEMIS_H
-#define _ENEMIS_H
+#ifndef _ENNEMI_H
+#define _ENNEMI_H
 #include "constante.h"
 #include "entite.h"
 #include <MLV/MLV_all.h>
