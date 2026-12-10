@@ -22,13 +22,6 @@ typedef struct
     int active;                              /** Indique si l'explosion est encore active. */
     struct timespec temps_apparition;        /** Heure d'apparition, avec CLOCK_MONOTONIC. */
 } explosion;
-/**
- * @brief
- *
- * @param exp
- * @param b
- * @param map
- */
 void charger_images_explosion(void);
 void liberer_images_explosion(void);
 void executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES], bonus *bonus_jeu);
