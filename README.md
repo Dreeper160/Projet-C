@@ -18,6 +18,11 @@ Le jeu utilise la bibliothèque graphique MLV pour l'affichage.
 - Gestion de génération aléatoire de niveau à partir du niveau 2.
 - Système de victoire et de défaite avec écrans d'affichage.
 - Système de classement pour voir les meilleurs scores.
+--- 
+### Calcul du score
+ 50 = mur cassable détruit
+ 
+ 150 = ennemi tué
 
 ### Fonctionnalités personnalisées
 - Thème du jeu : Undertale de Toby Fox.
