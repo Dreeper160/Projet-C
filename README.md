@@ -24,7 +24,7 @@ Le jeu utilise la bibliothèque graphique MLV pour l'affichage.
 
 - Thème du jeu: Undertale de Toby Fox.
 -  Ajout d'ennemis pour les niveau 2+
-- Ajout du Bonus Trifolium qui rends le joueur invincible pendant 15 secondes et donne au joueur une bombe Dodoco qui explose dans un rayon plus large
+- Ajout du Bonus Trifolium a taux d'appartion modulable (par defaut 1%) qui rends le joueur invincible pendant 15 secondes et donne au joueur une bombe Dodoco qui explose dans un rayon plus large
 - Ajout de SFX , de musique d'ambiance et de bonus.
 
 
@@ -42,6 +42,22 @@ make clean # pour nettoyer
 
 ./build/Bomberman #lancer le jeu
 ```
+## Limites connues
+- Les touches ne sont pas modifiables . 
+- 
+
 
 ## How to play
 
+### Gameplay Classique
+Le jeu se joue de manieres relativement simple:
+
+ZQSD : Haut-Bas-Gauche-Droite
+
+E: placer une bombe (une bombe a la fois)
+
+### Debug 
+
+R: passé au niveau suivant
+
+P : garantit le prochain drop de trèfle. Si un bonus est déjà visible ou actif, la demande reste en attente.
