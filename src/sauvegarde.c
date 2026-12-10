@@ -2,9 +2,11 @@
 #include "constante.h"
 #include "entite.h"
 #include "level.h"
+#include "types_jeu.h"
+#include "gestion_lvl.h"
 #include <stdio.h>
 
-int sauvegarder_partie(int nb, int map[LIGNES][COLONNES], int nb_lvl, entite j, entite e[], int nb_ennemi, int timer, int theme_actuel, int best_score[]) {
+int sauvegarder_partie(Partie *p, int slot){
     int i, l;
     FILE *f = NULL;
     FILE *s = NULL;
@@ -15,11 +17,11 @@ int sauvegarder_partie(int nb, int map[LIGNES][COLONNES], int nb_lvl, entite j, 
         "saves/sauvegarde4.txt"
     };
 
-    if (nb < 1 || nb > 4) {
+    if (slot < 1 || slot > 4) {
         fprintf(stderr, "Erreur numéro de sauvegarde impossible\n");
         return -1;
     }
-    if ((f = fopen(fichiers[nb - 1], "w")) == NULL) {
+    if ((f = fopen(fichiers[slot - 1], "w")) == NULL) {
         fprintf(stderr, "Erreur ouverture sauvegarde\n");
         return -1;
     }
@@ -28,24 +30,24 @@ int sauvegarder_partie(int nb, int map[LIGNES][COLONNES], int nb_lvl, entite j, 
         fclose(f);
         return -1;
     }
-    fprintf(f,"%d %f %f %d %d %d\n", j.est_en_vie, j.pos.x, j.pos.y, j.direction, j.en_mouvement, j.frame_actuelle);
-    fprintf(f,"%d\n", nb_ennemi);
-    for(i = 0; i < nb_ennemi; i++) fprintf(f,"%d %f %f %d %d %d\n", e[i].est_en_vie, e[i].pos.x, e[i].pos.y, e[i].direction, e[i].en_mouvement, e[i].frame_actuelle);
-    for(i = 0; i < 10; i++) fprintf(s,"%d ",best_score[i]);
-    fprintf(f,"%d\n", timer);
+    fprintf(f,"%d %f %f %d %d %d\n", p->joueur.est_en_vie, p->joueur.pos.x, p->joueur.pos.y, p->joueur.direction, p->joueur.en_mouvement, p->joueur.frame_actuelle);
+    fprintf(f,"%d\n", p->nb_ennemis);
+    for(i = 0; i < p->nb_ennemis; i++) fprintf(f,"%d %f %f %d %d %d\n", p->ennemis[i].est_en_vie, p->ennemis[i].pos.x, p->ennemis[i].pos.y, p->ennemis[i].direction, p->ennemis[i].en_mouvement, p->ennemis[i].frame_actuelle);
+    for(i = 0; i < 10; i++) fprintf(s,"%d ",p->best_score[i]);
+    fprintf(f,"%d\n", p->timer);
     for(i = 0; i < LIGNES; i++){
-        for(l = 0; l < COLONNES; l++) fprintf(f,"%d ",map[i][l]);
+        for(l = 0; l < COLONNES; l++) fprintf(f,"%d ", p->map[i][l]);
         fprintf(f,"\n");
     }
-    fprintf(f,"%d\n",nb_lvl);
-    fprintf(f,"%d\n",theme_actuel);
+    fprintf(f,"%d\n", p->niveau);
+    fprintf(f,"%d\n", p->theme_actuel);
     fclose(f);
     fclose(s);
     return 0;
 }
 
-int charger_partie(int nb, int map[LIGNES][COLONNES], int *nb_lvl, entite *j, entite e[], int *nb_ennemi, int *timer, int *theme_actuel, int best_score[]){
-    int i, l;
+int charger_partie(Partie *p, int slot){
+    int i, j;
     FILE *f = NULL;
     FILE *s = NULL;
     char *fichiers[4] = {
@@ -55,11 +57,11 @@ int charger_partie(int nb, int map[LIGNES][COLONNES], int *nb_lvl, entite *j, en
         "saves/sauvegarde4.txt"
     };
 
-    if (nb < 1 || nb > 4) {
+    if (slot < 1 || slot > 4) {
         fprintf(stderr, "Erreur numéro de sauvegarde impossible\n");
         return -1;
     }
-    if ((f = fopen(fichiers[nb - 1], "r")) == NULL) {
+    if ((f = fopen(fichiers[slot - 1], "r")) == NULL) {
         fprintf(stderr, "Erreur ouverture sauvegarde\n");
         return -1;
     }
@@ -68,20 +70,29 @@ int charger_partie(int nb, int map[LIGNES][COLONNES], int *nb_lvl, entite *j, en
         fclose(f);
         return -1;
     }
-    fscanf(f,"%d %f %f %d %d %d\n", &j->est_en_vie, &j->pos.x, &j->pos.y, &j->direction, &j->en_mouvement, &j->frame_actuelle);
-    j->vitesse_anim = MLV_get_time();
-    fscanf(f,"%d",&*nb_ennemi);
-    for(i = 0; i < *nb_ennemi; i++) {
-        fscanf(f,"%d %f %f %d %d %d\n", &e[i].est_en_vie, &e[i].pos.x, &e[i].pos.y, &e[i].direction, &e[i].en_mouvement, &e[i].frame_actuelle);
-        e[i].vitesse_anim = MLV_get_time();
+    fscanf(f,"%d %f %f %d %d %d\n", &p->joueur.est_en_vie, &p->joueur.pos.x, &p->joueur.pos.y, &p->joueur.direction, &p->joueur.en_mouvement, &p->joueur.frame_actuelle);
+    p->joueur.vitesse_anim = MLV_get_time();
+    fscanf(f,"%d",&p->nb_ennemis);
+    for(i = 0; i < p->nb_ennemis; i++) {
+        fscanf(f,"%d %f %f %d %d %d\n", &p->ennemis[i].est_en_vie, &p->ennemis[i].pos.x, &p->ennemis[i].pos.y, &p->ennemis[i].direction, &p->ennemis[i].en_mouvement, &p->ennemis[i].frame_actuelle);
+        p->ennemis[i].vitesse_anim = MLV_get_time();
     }
-    for(i = 0; i < 10; i++) fscanf(s,"%d ",&best_score[i]);
-    fscanf(f,"%d\n",&*timer);
+    for(i = 0; i < 10; i++) fscanf(s,"%d ", &p->best_score[i]);
+    fscanf(f,"%d\n", &p->timer);
     for(i = 0; i < LIGNES; i++){
-        for(l = 0; l < COLONNES; l++) fscanf(f,"%d ",&map[i][l]);
+        for(j = 0; j < COLONNES; j++) fscanf(f,"%d ", &p->map[i][j]);
     }
-    fscanf(f,"%d\n",&*nb_lvl);
-    fscanf(f,"%d\n",&*theme_actuel);
+    fscanf(f,"%d\n", &p->niveau);
+    fscanf(f,"%d\n", &p->theme_actuel);
+
+    reinitialiser_etat_niveau(p);
+
+    /* Recompte des ennemis vivants */
+    p->nb_ennemis_vivants = 0;
+    for (i = 0; i < p->nb_ennemis; i++) if (p->ennemis[i].est_en_vie) p->nb_ennemis_vivants++;
+    if(p->nb_ennemis > 0) p->afficher_e = 1;
+    else p->afficher_e = 0;
+    p->debut_niveau = time(NULL) - (p->temps_max - p->timer); /* Soustrait le temps deja ecoule (temps_max - timer) pour reprendre le chrono sans le reinitialiser */
     fclose(f);
     fclose(s);
     return 0;
