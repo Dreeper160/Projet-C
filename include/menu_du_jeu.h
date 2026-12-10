@@ -7,7 +7,7 @@ typedef enum{
     quitter = 0,
     jouer = 1,
     charger = 2,
-    options = 3,
+    meilleurs_score = 3,
     menu_pause = 4
 } Etat;
 
@@ -17,7 +17,7 @@ typedef struct{
     char *textes[NB_MAX];
 }menu;
 
-void initialiser_menu();
+menu initialiser_menu();
 void afficher_menu(MLV_Font *font_titre, MLV_Font *font_boutons);
 int interagir_menu(MLV_Font *font_boutons);
 

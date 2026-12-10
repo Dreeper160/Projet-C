@@ -5,6 +5,7 @@
 #define COLONNES 15
 #define TAILLE_CASE 45
 #define NB_MAX 4
+#define NB_MAX_V_D 2
 #define INTERLIGNE 30
 #define LARGEUR_HUD 250
 /*Joueur*/

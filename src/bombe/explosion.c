@@ -25,6 +25,7 @@ int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES]
     int i, j;
     int bloque;
     int ligne, colonne;
+    int nb_bloc_casser;
     int centre_ligne, centre_colonne;
     int delta_ligne[T_DIR_MAX] = {-1, 1, 0, 0};
     int delta_colonne[T_DIR_MAX] = {0, 0, -1, 1};
@@ -32,6 +33,7 @@ int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES]
     centre_ligne = (int)(b->b.pos.y / TAILLE_CASE);
     centre_colonne = (int)(b->b.pos.x / TAILLE_CASE);
     rayon = b->rayon;
+    nb_bloc_casser = 0;
 
     exp->nb_cases = 0;
 
