@@ -134,7 +134,7 @@ int joueur_touche_explosion(const explosion *exp, const entite *joueur)
     touche = 0;
 
     if (exp->active == 0 || joueur->est_en_vie == 0)
-        return 0;
+        return touche;
 
     ligne_joueur = (int)(joueur->pos.y / TAILLE_CASE);
     colonne_joueur = (int)(joueur->pos.x / TAILLE_CASE);

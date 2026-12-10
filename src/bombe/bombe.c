@@ -137,7 +137,8 @@ int bombe_expiree(bombe *b)
     struct timespec now;
     double secondes;
     double secondes_ignite;
-
+    int disparaitre;
+    disparaitre = 0;
     clock_gettime(CLOCK_MONOTONIC, &now);
     /*Les nano secondes passé sont utilisé pour L'EXACTITUDE de du calcul de secondes passé pour eviter les bypass*/
     secondes = (now.tv_sec - b->temps_pose.tv_sec) + (now.tv_nsec - b->temps_pose.tv_nsec) / 1e9;
@@ -157,7 +158,8 @@ int bombe_expiree(bombe *b)
         {
             b->b.est_en_vie = 0;
             b->state = BOMBE_MECHE;
-            return 1;
+            disparaitre = 1;
+            return disparaitre;
         }
     }
 
