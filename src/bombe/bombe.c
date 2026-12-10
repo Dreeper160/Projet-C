@@ -1,6 +1,6 @@
 #include "constante.h"
 #include "bombe.h"
-
+/*La prof nous donne le droit de le faire mais que notre groupe*/
 static MLV_Image *sprite_bombe = NULL;
 static MLV_Image *sprite_bombe_bonus = NULL;
 static MLV_Image *sprite_bombe_ignite = NULL;
@@ -36,8 +36,9 @@ void liberer_images_bombe(void)
 
 void afficher_bombe(bombe bombe, int bonus_actif)
 {
-    int centre_x = bombe.b.pos.x;
-    int centre_y = bombe.b.pos.y;
+    int centre_x;
+    int centre_y;
+
     struct timespec maintenant;
     double secondes;
     int frame;
@@ -45,6 +46,8 @@ void afficher_bombe(bombe bombe, int bonus_actif)
     int rayon;
     MLV_Image *sprite;
 
+    centre_x = bombe.b.pos.x;
+    centre_y = bombe.b.pos.y;
     if (bombe.state == BOMBE_IGNITE)
     {
 
