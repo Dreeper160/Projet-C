@@ -1,7 +1,3 @@
-#ifndef _POSIX_C_SOURCE
-#define _POSIX_C_SOURCE 199309L
-#endif
-
 #include <stdlib.h>
 #include <time.h>
 #include "types_jeu.h"
@@ -18,7 +14,6 @@ int main(){
     Ressources res;
     Partie partie;
     struct timespec debut, fin;
-    float duree_image_ms = 1000.0 / 60.0; /* ~16.67 ms par image a 60 FPS */
     srand(time(NULL));
     MLV_create_window("Bomberman", "Bomberman", COLONNES * TAILLE_CASE, LIGNES * TAILLE_CASE);
     charger_ressources(&res);
