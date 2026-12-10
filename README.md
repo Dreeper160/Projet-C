@@ -18,12 +18,17 @@ Le jeu utilise la bibliothèque graphique MLV pour l'affichage.
 - Gestion de génération aléatoire de niveau à partir du niveau 2.
 - Système de victoire et de défaite avec écrans d'affichage.
 - Système de classement pour voir les meilleurs scores.
+--- 
+### Calcul du score
+ 50 = mur cassable détruit
+
+ 150 = ennemi tué
+ 
 
 ### Fonctionnalités personnalisées
 - Thème du jeu : Undertale de Toby Fox.
 - Ajout d'ennemis pour les niveaux 2+.
 - Ajout du bonus Trifolium à taux d'apparition modulable (par défaut 1 %). Il rend le joueur invincible pendant 15 secondes et donne une bombe Dodoco qui explose dans un rayon plus large.
-- Ajout de SFX, de musique d'ambiance et de bonus.
 
 ## Build
 Prérequis :
@@ -43,7 +48,7 @@ make clean # pour nettoyer
 
 ## Limites connues
 - Les touches ne sont pas modifiables.
-
+- La musique du jeu a été désactivé car leur lecture provoquait une erreur mémoire dans la chaine audio utilisé par MLV. AdressSanitizer détecte une lecture hors limites dans SDL_mixer pendant l'encodage de fichier audio. Pour eviter des crash intempestifs nous avaons préférer retirer entirement la musique.
 ## How to play
 
 ### Gameplay classique

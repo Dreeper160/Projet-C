@@ -1,4 +1,3 @@
-#include <SDL/SDL_mixer.h>
 #include "partie.h"
 #include "joueur.h"
 #include "ennemi.h"
@@ -39,17 +38,16 @@ void initialiser_partie(Partie *p){
 }
 
 /* Met a jour la bombe, son explosion et la duree du bonus actif */
-void mettre_a_jour_bombes_et_bonus(Partie *p, Ressources *res){
+void mettre_a_jour_bombes_et_bonus(Partie *p){
     int bonus_actif_precedent;
     if (p->bombe_joueur.b.est_en_vie == 1 && bombe_expiree(&p->bombe_joueur) == 1){
         p->score += executer_explosion(&p->explosion_joueur, &p->bombe_joueur,p->map, &p->bonus_jeu) * SCORE_MUR_DETRUIT;
     }
     bonus_actif_precedent = p->bonus_jeu.effet.actif;
     actualiser_bonus(&p->bonus_jeu);
-    /* Arret du boost et fondu musical a la fin du bonus */
+    /* Arret du boost a la fin du bonus */
     if (bonus_actif_precedent == 1 && p->bonus_jeu.effet.actif == 0){
         p->bombe_joueur.rayon = RAYON_BOMBE_BASE;
-        if (res->musique_bonus != NULL) Mix_FadeOutMusic(4000);
     }
     actualiser_explosion(&p->explosion_joueur);
 }
@@ -64,8 +62,8 @@ void deplacer_tous_les_ennemis(Partie *p){
     }
 }
 
-void mettre_a_jour_partie(Partie *p, Ressources *res){
+void mettre_a_jour_partie(Partie *p){
     deplacer_joueur(&p->joueur, p->touche_deplacement, p->map);
-    mettre_a_jour_bombes_et_bonus(p, res);
+    mettre_a_jour_bombes_et_bonus(p);
     deplacer_tous_les_ennemis(p);
 }

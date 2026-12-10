@@ -26,8 +26,8 @@ int main(){
         afficher_jeu(&partie, &res);
         gerer_directions_et_pause(&partie, &res);
         gerer_evenements(&partie, &res);
-        mettre_a_jour_partie(&partie, &res);
-        resoudre_collisions(&partie, &res);
+        mettre_a_jour_partie(&partie);
+        resoudre_collisions(&partie);
         clock_gettime(CLOCK_REALTIME, &fin);
         /* Calcule le temps ecoule entre debut et fin en millisecondes. */
         partie.temps_ecoule_ms = (fin.tv_sec - debut.tv_sec) * 1000.0 + (fin.tv_nsec - debut.tv_nsec) / 1000000.0;

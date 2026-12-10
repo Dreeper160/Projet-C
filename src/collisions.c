@@ -9,9 +9,8 @@
 #include "temps.h"
 
 /* Verifie si le joueur ramasse le bonus Trifolium */
-void verifier_collision_bonus(Partie *p, Ressources *res){
+void verifier_collision_bonus(Partie *p){
     if (ramasser_trifolium(&p->bonus_jeu, &p->joueur) == 1){
-        if (res->musique_bonus != NULL) MLV_play_music(res->musique_bonus, 1.0, -1);
         p->bombe_joueur.rayon = RAYON_BONUS;
     }
 }
@@ -56,8 +55,8 @@ void verifier_conditions_fin(Partie *p){
     }
 }
 
-void resoudre_collisions(Partie *p, Ressources *res){
-    verifier_collision_bonus(p, res);
+void resoudre_collisions(Partie *p){
+    verifier_collision_bonus(p);
     verifier_collisions_entites(p);
     verifier_conditions_fin(p);
 }

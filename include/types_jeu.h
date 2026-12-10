@@ -10,15 +10,13 @@
 #include "bombe/explosion.h"
 #include "bombe/bonus.h"
 
-/* Regroupe les ressources chargees une seule fois (images, polices, audio) */
+/* Regroupe les ressources chargees une seule fois (images et polices) */
 typedef struct {
     Images_niveau themes[3];
     MLV_Image *sprites_ennemis[3];
     MLV_Image *sprite_joueur;
     MLV_Font *police_bouton;
     MLV_Font *police_titre;
-    MLV_Music *musique_bonus;
-    int audio_initialise;
 } Ressources;
 
 /* Regroupe l'ensemble de l'etat evolutif d'une partie */
