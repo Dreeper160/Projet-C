@@ -1,5 +1,6 @@
-#ifndef _TYPES_JEU_H
-#define _TYPES_JEU_H
+#ifndef TYPES_JEU_H
+#define TYPES_JEU_H
+
 #include <time.h>
 #include <MLV/MLV_all.h>
 #include "constante.h"
@@ -10,8 +11,7 @@
 #include "bombe/bonus.h"
 
 /* Regroupe les ressources chargees une seule fois (images et polices) */
-typedef struct
-{
+typedef struct {
     Images_niveau themes[3];
     MLV_Image *sprites_ennemis[3];
     MLV_Image *sprite_joueur;
@@ -20,10 +20,9 @@ typedef struct
 } Ressources;
 
 /* Regroupe l'ensemble de l'etat evolutif d'une partie */
-typedef struct
-{
+typedef struct {
     int map[LIGNES][COLONNES];
-    int theme_actuel; /* 0 = ruins, 1 = waterfall, 2 = snowdin */
+    int theme_actuel;           /* 0 = ruins, 1 = waterfall, 2 = snowdin */
     int niveau;
     int score;
     int best_score[10];
@@ -42,13 +41,7 @@ typedef struct
     int defaite_affichee;
     int fin_jeu;
     MLV_Keyboard_button touche_deplacement;
-    int touche_bombe; /* Verrous anti-rebond pour les touches */
-    int touche_save;
-    int touche_load;
-    int touche_rand;
-    int touche_lvl1;
-    int touche_victoire;
-    int touche_bonus_force; /* Ajout : verrou anti-rebond de la touche P */
+    int touche_bombe;          
     float duree_image_ms;
     float temps_ecoule_ms;
     int attente_ms;
