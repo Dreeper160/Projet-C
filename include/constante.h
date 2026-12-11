@@ -5,6 +5,8 @@
 #define COLONNES 15
 #define TAILLE_CASE 45
 #define NB_MAX 4
+/*Bouton message_box pour sauvegarde*/
+#define NB_MAX_S 2
 /* Repris de main : nombre de boutons des ecrans de victoire et de defaite */
 #define NB_MAX_V_D 2
 #define INTERLIGNE 30

@@ -24,8 +24,11 @@ void gerer_pause(Partie *p, Ressources *res){
         }
         else if (etat_p == Sauvegarder){
             slot = choisir_slot_sauvegarde(res->police_titre, res->police_bouton);
-            sauvegarder_partie(p, slot);
-            /* On reaffiche l'ecran de pause, efface par l'ecran des slots */
+            if (!est_plein(slot) ||
+                boucle_message_box(res->police_bouton) == Oui){
+                sauvegarder_partie(p, slot);
+            }
+            /* On reaffiche l'ecran de pause et efface par l'ecran des slots */
             MLV_clear_window(MLV_COLOR_BLACK);
             interface_pause(res->police_titre, res->police_bouton);
             MLV_actualise_window();

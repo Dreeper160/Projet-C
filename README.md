@@ -43,7 +43,7 @@ make # pour compiler
 make re # recompiler
 make clean # pour nettoyer
 
-./build/Bomberman # lancer le jeu
+./build/Bomberman # lancer le jeu compilé par make
 ```
 
 ## Limites connues
