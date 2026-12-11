@@ -111,6 +111,20 @@ Sauvegarde init_interface_charger_p_sauver(void){
     return t;
 }
 
+MessageBox init_interface_message_box(void){
+    MessageBox t;
+    int i;
+    int pos_x[NB_MAX_S] = {180, 380};
+    int pos_y[NB_MAX_S] = {180, 180};
+    char *textes[NB_MAX_S] = {"Oui","Non"};
+    for (i = 0; i < NB_MAX_S; i++){
+        t.pos_x[i] = pos_x[i];
+        t.pos_y[i] = pos_y[i];
+        t.textes[i] = textes[i];
+    }
+    return t;
+}
+
 /* Ajout : affiche l'ecran de choix des 4 slots */
 void afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font *font_boutons){
     int i;
@@ -234,4 +248,86 @@ int sauvegarder_best_scores(int t[]){
     fprintf(f, "\n");
     fclose(f);
     return 0;
+}
+
+/*return 1 si le slot de sauvegarde est plein ou non*/
+int est_plein(int slot){
+    int e = 0;
+    char *fichiers[4] = {
+        "saves/sauvegarde1.txt",
+        "saves/sauvegarde2.txt",
+        "saves/sauvegarde3.txt",
+        "saves/sauvegarde4.txt"
+    };
+    FILE *f = NULL;
+    if (slot >= 1 && slot <= 4){
+        f = fopen(fichiers[slot - 1], "r");
+        if (f != NULL){
+            e = 1;
+            fclose(f);
+        }
+    }
+    return e;
+}
+
+void afficher_message_box(MLV_Font *font_boutons){
+    int i;
+    int w = MLV_get_window_width();
+    int h = MLV_get_window_height();
+    MessageBox l;
+    MLV_Image *fond;
+    l = init_interface_message_box();
+
+    MLV_clear_window(MLV_COLOR_BLACK);
+    fond = MLV_load_image("Ressources/30CF3D99-A218-4D1E-A230-D27B0C4E1571.jpg");
+    if (fond != NULL){
+        MLV_resize_image(fond, w, h);
+        MLV_draw_image(fond, 0, 0);
+        MLV_free_image(fond);
+    }
+
+    MLV_draw_text_with_font(210, 60, "Sauvegarde pleine !", font_boutons, MLV_COLOR_WHITE);
+    MLV_draw_text_with_font(165, 115, "Voulez-vous l'ecraser ?", font_boutons, MLV_COLOR_WHITE);
+    for (i = 0; i < NB_MAX_S; i++){
+        MLV_draw_adapted_text_box_with_font(
+            l.pos_x[i], l.pos_y[i],
+            l.textes[i],
+            font_boutons,
+            INTERLIGNE,
+            MLV_COLOR_WHITE, MLV_COLOR_BLACK, MLV_COLOR_WHITE,
+            MLV_TEXT_CENTER);
+    }
+    MLV_actualise_window();
+}
+
+
+int interagir_message_box(MLV_Font *font_boutons){
+    int largeur[NB_MAX_S], hauteur[NB_MAX_S];
+    int mx, my, i;
+    int e;
+    boutons_s etat[NB_MAX_S] = {Oui,Non};
+    MessageBox l;
+    l = init_interface_message_box();
+
+    for (i = 0; i < NB_MAX_S; i++){
+        MLV_get_size_of_adapted_text_box_with_font(
+            l.textes[i], font_boutons, INTERLIGNE, &largeur[i], &hauteur[i]);
+    }
+
+    MLV_wait_mouse(&mx, &my);
+    e = -1;
+    for (i = 0; i < NB_MAX_S; i++){
+        if (mx >= l.pos_x[i] && mx <= l.pos_x[i] + largeur[i] && my >= l.pos_y[i] && my <= l.pos_y[i] + hauteur[i]){
+            e = etat[i];
+        }
+    }
+    return e;
+}
+
+int boucle_message_box(MLV_Font *font_boutons){
+    int e = -1;
+    afficher_message_box(font_boutons);
+    MLV_actualise_window();
+    while (e == -1) e = interagir_message_box(font_boutons);
+    return e;
 }
