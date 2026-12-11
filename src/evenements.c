@@ -93,69 +93,17 @@ void gerer_pose_bombe(Partie *p)
         p->touche_bombe = 0;
 }
 
-void gerer_raccourcis_test(Partie *p)
-{
-    if (MLV_get_keyboard_state(MLV_KEYBOARD_k) == MLV_PRESSED)
-    {
-        /* Repris de main : une seule sauvegarde par appui sur K */
-        if (!p->touche_save)
-        {
-            sauvegarder_partie(p, 1);
-            p->touche_save = 1;
-        }
-    }
-    else
-        p->touche_save = 0;
-    if (MLV_get_keyboard_state(MLV_KEYBOARD_l) == MLV_PRESSED)
-    {
-        if (!p->touche_load)
-            charger_partie(p, 1);
-        p->touche_load = 1;
-    }
-    else
-        p->touche_load = 0;
-    if (MLV_get_keyboard_state(MLV_KEYBOARD_r) == MLV_PRESSED)
-    {
-        if (!p->touche_rand)
-            demarrer_niveau_aleatoire(p);
-        p->touche_rand = 1;
-    }
-    else
-        p->touche_rand = 0;
-    if (MLV_get_keyboard_state(MLV_KEYBOARD_n) == MLV_PRESSED)
-    {
-        if (!p->touche_lvl1)
-            demarrer_niveau_1(p);
-        p->touche_lvl1 = 1;
-    }
-    else
-        p->touche_lvl1 = 0;
-}
-
 void gerer_evenements(Partie *p, Ressources *res)
 {
     int choix_d;
     int choix_v;
-    /* Ajout : la touche P force le prochain drop de trefle */
-    if (MLV_get_keyboard_state(MLV_KEYBOARD_p) == MLV_PRESSED)
-    {
-        if (!p->touche_bonus_force)
-        {
-            p->bonus_jeu.forcer_prochain_drop = 1;
-            p->touche_bonus_force = 1;
-        }
-    }
-    else
-        p->touche_bonus_force = 0;
     gerer_pose_bombe(p);
-    gerer_raccourcis_test(p);
     if (p->defaite_affichee)
     {
         choix_d = interagir_d(res->police_bouton);
         if (choix_d == Rejouer)
         {
             demarrer_niveau_1(p);
-            /*p->timer = p->temps_max;*/
         }
         else if (choix_d == Menu_principale_d)
         {
