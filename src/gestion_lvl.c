@@ -1,12 +1,10 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
 #include "gestion_lvl.h"
 #include "level.h"
 #include "joueur.h"
 #include "ennemi.h"
-#include "sauvegarde.h"
 #include "bombe/bonus.h"
+#include <stdlib.h>
+#include <time.h>
 
 /* Reinitialise les objets temporaires lors d'un changement de niveau */
 void reinitialiser_etat_niveau(Partie *p){

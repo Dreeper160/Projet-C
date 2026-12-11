@@ -1,5 +1,5 @@
-#ifndef GESTION_LVL_H
-#define GESTION_LVL_H
+#ifndef _GESTION_LVL_H_
+#define _GESTION_LVL_H_
 #include "types_jeu.h"
 
 void reinitialiser_etat_niveau(Partie *p);

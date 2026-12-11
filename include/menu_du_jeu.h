@@ -1,8 +1,9 @@
 #ifndef _MENU_DU_JEU_H_
 #define _MENU_DU_JEU_H_
-#include <MLV/MLV_all.h>
 #include "constante.h"
 #include "types_jeu.h"
+#include "ressources.h"
+#include <MLV/MLV_all.h>
 
 typedef enum{
     quitter = 0,
@@ -18,8 +19,9 @@ typedef struct{
     char *textes[NB_MAX];
 }menu;
 
-void initialiser_menu();
-void afficher_menu(menu *m, MLV_Font *font_titre, MLV_Font *font_boutons);
+void afficher_menu(menu *m, Ressources *res);
 void interagir_menu(Partie *p, Ressources *res);
+int charger_fond_et_police(Ressources *res);
+void liberer_fond_et_police(Ressources *res);
 
 #endif

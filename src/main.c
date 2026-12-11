@@ -1,15 +1,13 @@
-#include <stdlib.h>
-#include <time.h>
 #include "types_jeu.h"
 #include "ressources.h"
-#include "temps.h"
 #include "partie.h"
 #include "evenements.h"
 #include "collisions.h"
 #include "affichage.h"
 #include "menu_du_jeu.h"
-#include "pause.h"
 #include "sauvegarde.h"
+#include <stdlib.h>
+#include <time.h>
 
 int main(){
     Ressources res;

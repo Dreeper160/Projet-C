@@ -1,11 +1,7 @@
-#ifndef _BONUS_H
-#define _BONUS_H
-
-#include "constante.h"
+#ifndef _BONUS_H_
+#define _BONUS_H_
 #include "entite.h"
 #include <time.h>
-
-#include <stdlib.h>
 typedef struct
 {
     int visible;

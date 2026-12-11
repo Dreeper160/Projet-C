@@ -2,6 +2,7 @@
 #define _JOUEUR_H_
 #include "entite.h"
 #include "constante.h"
+#include <MLV/MLV_all.h>
 
 /* @brief */ 
 void charger_images_joueur(MLV_Image **sprite_joueur);

@@ -1,4 +1,8 @@
 #include "bonus.h"
+#include "constante.h"
+#include <stdlib.h>
+#include <MLV/MLV_all.h>
+
 static MLV_Image *sprite_trifolium = NULL;
 void initialiser_bonus(bonus *b)
 {

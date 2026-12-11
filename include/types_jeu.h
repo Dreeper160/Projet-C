@@ -1,23 +1,13 @@
-#ifndef TYPES_JEU_H
-#define TYPES_JEU_H
-
+#ifndef _TYPES_JEU_H_
+#define _TYPES_JEU_H_
 #include <time.h>
 #include <MLV/MLV_all.h>
 #include "constante.h"
 #include "entite.h"
-#include "level.h"
 #include "bombe/bombe.h"
 #include "bombe/explosion.h"
 #include "bombe/bonus.h"
 
-/* Regroupe les ressources chargees une seule fois (images et polices) */
-typedef struct {
-    Images_niveau themes[3];
-    MLV_Image *sprites_ennemis[3];
-    MLV_Image *sprite_joueur;
-    MLV_Font *police_bouton;
-    MLV_Font *police_titre;
-} Ressources;
 
 /* Regroupe l'ensemble de l'etat evolutif d'une partie */
 typedef struct {

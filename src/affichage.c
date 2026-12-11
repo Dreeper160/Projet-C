@@ -6,7 +6,7 @@
 #include "bombe/bombe.h"
 #include "bombe/explosion.h"
 #include "bombe/bonus.h"
-#include "types_jeu.h"
+#include "ressources.h"
 #include "victoire_defaite.h"
 
 /* Affiche tous les ennemis encore en vie */

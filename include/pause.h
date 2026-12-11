@@ -1,7 +1,6 @@
 #ifndef _PAUSE_H_
 #define _PAUSE_H_
 #include <MLV/MLV_all.h>
-#include "constante.h"
 
 typedef enum{
     Continuer = 1,

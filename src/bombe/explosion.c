@@ -1,5 +1,5 @@
 #include "explosion.h"
-#include "bonus.h"
+#include <MLV/MLV_all.h>
 #define HAUT 0
 #define BAS 1
 #define GAUCHE 2

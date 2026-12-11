@@ -1,6 +1,4 @@
 #include "victoire_defaite.h"
-#include "constante.h"
-#include "entite.h"
 
 int verif_victoire(int map[LIGNES][COLONNES], int nb_ennemis){
     int i, j;
@@ -70,7 +68,6 @@ void interface_victoire(MLV_Font *font_titre, MLV_Font *font_boutons){
             MLV_COLOR_DIM_GREY, MLV_COLOR_WHITE, MLV_COLOR_GREY,
             MLV_TEXT_CENTER);
     }
-    MLV_actualise_window();
 }
 
 /* Repris de main : fond rouge transparent, titre et boutons de defaite */
@@ -93,7 +90,6 @@ void interface_defaite(MLV_Font *font_titre, MLV_Font *font_boutons){
             MLV_COLOR_DIM_GREY, MLV_COLOR_WHITE, MLV_COLOR_GREY,
             MLV_TEXT_CENTER);
     }
-    MLV_actualise_window();
 }
 
 /* Repris de main : attend un clic et renvoie le bouton choisi (-1 sinon) */

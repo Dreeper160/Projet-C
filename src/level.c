@@ -1,5 +1,5 @@
-#include "constante.h"
 #include "level.h"
+#include <stdlib.h>
 
 void rempl_lvl_1(int map[LIGNES][COLONNES]){
     int i, j;

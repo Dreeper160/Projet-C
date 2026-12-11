@@ -1,4 +1,3 @@
-#include <time.h>
 #include "evenements.h"
 #include "pause.h"
 #include "gestion_lvl.h"
@@ -7,6 +6,7 @@
 #include "menu_du_jeu.h"
 #include "best_score.h"
 #include "victoire_defaite.h"
+#include <time.h>
 
 void gerer_pause(Partie *p, Ressources *res)
 {

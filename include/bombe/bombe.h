@@ -1,7 +1,5 @@
-#ifndef BOMBE_H
-#define BOMBE_H
-#include <MLV/MLV_all.h>
-#include "constante.h" /* Constantes du projet*/
+#ifndef _BOMBE_H_
+#define _BOMBE_H_
 #include <time.h>
 #include "entite.h" /* Définition du type entite*/
 
