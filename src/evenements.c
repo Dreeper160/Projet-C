@@ -132,7 +132,7 @@ void gerer_raccourcis_test(Partie *p)
 void gerer_evenements(Partie *p, Ressources *res)
 {
     int choix_d;
-
+    int choix_v;
     /* Ajout : la touche P force le prochain drop de trefle */
     if (MLV_get_keyboard_state(MLV_KEYBOARD_p) == MLV_PRESSED)
     {
@@ -152,7 +152,7 @@ void gerer_evenements(Partie *p, Ressources *res)
         if (choix_d == Rejouer)
         {
             demarrer_niveau_1(p);
-            p->timer = p->temps_max;
+            /*p->timer = p->temps_max;*/
         }
         else if (choix_d == Menu_principale_d)
         {
@@ -160,6 +160,19 @@ void gerer_evenements(Partie *p, Ressources *res)
                 enregistrer_score(p->best_score, p->score);
                 interagir_menu(p, res);
             }
+        }
+    }
+    if (p->victoire_affichee)
+    {
+        choix_v = interagir_v(res->police_bouton);
+        if (choix_v == Continuer_v)
+        {
+            demarrer_niveau_aleatoire(p);
+        }
+        else if (choix_v == Menu_principale_v)
+        {
+            enregistrer_score(p->best_score, p->score);
+            interagir_menu(p, res);
         }
     }
 }
