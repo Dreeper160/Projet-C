@@ -5,8 +5,8 @@
 #include "bombe/explosion.h"
 #include "bombe/bonus.h"
 
-void initialiser_partie(Partie *p){
-    int i;
+void initialiser_partie(Partie *p)
+{
     p->theme_actuel = 0;
     p->niveau = 1;
     p->score = 0;
@@ -38,31 +38,39 @@ void initialiser_partie(Partie *p){
 }
 
 /* Met a jour la bombe, son explosion et la duree du bonus actif */
-void mettre_a_jour_bombes_et_bonus(Partie *p){
+void mettre_a_jour_bombes_et_bonus(Partie *p)
+{
     int bonus_actif_precedent;
-    if (p->bombe_joueur.b.est_en_vie == 1 && bombe_expiree(&p->bombe_joueur) == 1){
-        p->score += executer_explosion(&p->explosion_joueur, &p->bombe_joueur,p->map, &p->bonus_jeu) * SCORE_MUR_DETRUIT;
+    if (p->bombe_joueur.b.est_en_vie == 1 && bombe_expiree(&p->bombe_joueur) == 1)
+    {
+        p->score += executer_explosion(&p->explosion_joueur, &p->bombe_joueur, p->map, &p->bonus_jeu) * SCORE_MUR_DETRUIT;
     }
     bonus_actif_precedent = p->bonus_jeu.effet.actif;
     actualiser_bonus(&p->bonus_jeu);
     /* Arret du boost a la fin du bonus */
-    if (bonus_actif_precedent == 1 && p->bonus_jeu.effet.actif == 0){
+    if (bonus_actif_precedent == 1 && p->bonus_jeu.effet.actif == 0)
+    {
         p->bombe_joueur.rayon = RAYON_BOMBE_BASE;
     }
     actualiser_explosion(&p->explosion_joueur);
 }
 
 /* Deplace tous les ennemis encore vivants sur le plateau */
-void deplacer_tous_les_ennemis(Partie *p){
+void deplacer_tous_les_ennemis(Partie *p)
+{
     int j;
-    if (p->afficher_e){
-        for (j = 0; j < p->nb_ennemis; j++){
-            if (p->ennemis[j].est_en_vie) deplacer_ennemi(&p->ennemis[j], p->map);
+    if (p->afficher_e)
+    {
+        for (j = 0; j < p->nb_ennemis; j++)
+        {
+            if (p->ennemis[j].est_en_vie)
+                deplacer_ennemi(&p->ennemis[j], p->map);
         }
     }
 }
 
-void mettre_a_jour_partie(Partie *p){
+void mettre_a_jour_partie(Partie *p)
+{
     deplacer_joueur(&p->joueur, p->touche_deplacement, p->map);
     mettre_a_jour_bombes_et_bonus(p);
     deplacer_tous_les_ennemis(p);
