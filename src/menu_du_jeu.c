@@ -94,15 +94,19 @@ void interagir_menu(Partie *p, Ressources *res){
 
 }
 
-int charger_fond_et_police(Ressources *res){
-    res->police_bouton = MLV_load_font(FONT, 20);
-    res->police_titre = MLV_load_font(FONT, 50);
+void charger_fond_et_police(Ressources *res){
+    FILE *f = fopen(FONT,"r");
+    char police_secours[] = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
     res->fond = MLV_load_image("Ressources/30CF3D99-A218-4D1E-A230-D27B0C4E1571.jpg");
-    if (res->police_bouton == NULL || res->police_titre == NULL){
-        fprintf(stderr, "Erreur : impossible de charger la police (%s).\n", FONT);
-        return -1;
+    if (f != NULL){
+        fclose(f);
+        res->police_bouton = MLV_load_font(FONT, 20);
+        res->police_titre = MLV_load_font(FONT, 50);
     }
-    return 0;
+    else{
+        res->police_bouton = MLV_load_font(police_secours, 20);
+        res->police_titre = MLV_load_font(police_secours, 50);
+    }
 }
 
 void liberer_fond_et_police(Ressources *res){

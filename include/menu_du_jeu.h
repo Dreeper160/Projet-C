@@ -21,7 +21,7 @@ typedef struct{
 
 void afficher_menu(menu *m, Ressources *res);
 void interagir_menu(Partie *p, Ressources *res);
-int charger_fond_et_police(Ressources *res);
+void charger_fond_et_police(Ressources *res);
 void liberer_fond_et_police(Ressources *res);
 
 #endif
