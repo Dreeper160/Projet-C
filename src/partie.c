@@ -27,6 +27,7 @@ void initialiser_partie(Partie *p)
     p->fin_jeu = 0;
     p->touche_deplacement = MLV_KEYBOARD_NONE;
     p->touche_bombe = 0;
+    p->touche_rand = 0;
     p->duree_image_ms = 1000.0 / 60.0;
     p->mtop = 0;
 }

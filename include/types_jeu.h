@@ -31,7 +31,8 @@ typedef struct {
     int defaite_affichee;
     int fin_jeu;
     MLV_Keyboard_button touche_deplacement;
-    int touche_bombe;          
+    int touche_bombe;   
+    int touche_rand;       
     float duree_image_ms;
     float temps_ecoule_ms;
     int attente_ms;
