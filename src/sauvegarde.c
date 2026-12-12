@@ -82,129 +82,142 @@ int charger_partie(Partie *p, int slot){
 }
 
 /* Ajout : initialise la grille des 4 slots, reprise de main */
-Sauvegarde init_interface_charger_p_sauver(void){
-    Sauvegarde t;
+void init_sauvegarde_et_charger(Sauvegarde *m){
     int i;
-    int pos_x[NB_MAX] = {180, 380, 180, 380};
-    int pos_y[NB_MAX] = {180, 180, 400, 400};
-    char *textes[NB_MAX] = {"Slot 1", "Slot 2", "Slot 3", "Slot 4"};
-    for (i = 0; i < NB_MAX; i++){
-        t.pos_x[i] = pos_x[i];
-        t.pos_y[i] = pos_y[i];
-        t.textes[i] = textes[i];
+    int pos_x[NB_MAX_S_C] = {180, 380, 180, 380,0};
+    int pos_y[NB_MAX_S_C] = {180, 180, 400, 400,600};
+    char *textes[NB_MAX_S_C] = {"Slot 1", "Slot 2", "Slot 3", "Slot 4", "Retour"};
+    for (i = 0; i < NB_MAX_S_C; i++){
+        m->pos_x[i] = pos_x[i];
+        m->pos_y[i] = pos_y[i];
+        m->textes[i] = textes[i];
     }
-    return t;
 }
 
-MessageBox init_interface_message_box(void){
-    MessageBox t;
+void init_message_box(MessageBox *m){
     int i;
-    int pos_x[NB_MAX_S] = {180, 380};
-    int pos_y[NB_MAX_S] = {180, 180};
+    int pos_x[NB_MAX_S] = {200, 400};
+    int pos_y[NB_MAX_S] = {200, 200};
     char *textes[NB_MAX_S] = {"Oui","Non"};
     for (i = 0; i < NB_MAX_S; i++){
-        t.pos_x[i] = pos_x[i];
-        t.pos_y[i] = pos_y[i];
-        t.textes[i] = textes[i];
+        m->pos_x[i] = pos_x[i];
+        m->pos_y[i] = pos_y[i];
+        m->textes[i] = textes[i];
     }
-    return t;
 }
+
 
 /* Ajout : affiche l'ecran de choix des 4 slots */
-void afficher_charger_p_sauver(MLV_Font *font_titre, MLV_Font *font_boutons){
+void verification_font_exist_sauv_et_charg_mess_box(int x, int y, char *textes, MLV_Font *font_boutons){
+    if(font_boutons != NULL){
+            MLV_draw_adapted_text_box_with_font(
+                x, y,
+                textes,
+                font_boutons,
+                INTERLIGNE,
+                MLV_COLOR_WHITE, MLV_COLOR_BLACK, MLV_COLOR_WHITE,
+                MLV_TEXT_CENTER);
+    } 
+    else{
+            MLV_draw_adapted_text_box(
+                x, y,
+                textes,
+                INTERLIGNE,
+                MLV_COLOR_WHITE, MLV_COLOR_BLACK, MLV_COLOR_WHITE,
+                MLV_TEXT_CENTER);
+    } 
+}
+
+void taille_boite_sauv_et_charg_mess_b(char *texte, MLV_Font *font_boutons, int *w, int *h){
+    if (font_boutons != NULL)
+        MLV_get_size_of_adapted_text_box_with_font(texte, font_boutons, INTERLIGNE, w, h);
+    else
+        MLV_get_size_of_adapted_text_box(texte, INTERLIGNE, w, h);
+}
+
+void afficher_sauvegarder(Sauvegarde *m, Ressources *res){
     int i;
     int w = MLV_get_window_width();
     int h = MLV_get_window_height();
-    Sauvegarde l;
-    MLV_Image *fond;
-    l = init_interface_charger_p_sauver();
+    MLV_clear_window(MLV_COLOR_BLACK); /*Par défault si le fond ne charger pas on a un fond noir*/
+  
+    if (res->fond != NULL){ /*Si le fichier du fond existe on le charge*/
+        MLV_resize_image(res->fond, w, h);
+        MLV_draw_image(res->fond, 0, 0);
+    } 
 
-    MLV_clear_window(MLV_COLOR_BLACK);
-    fond = MLV_load_image("Ressources/30CF3D99-A218-4D1E-A230-D27B0C4E1571.jpg");
-    if (fond != NULL){
-        MLV_resize_image(fond, w, h);
-        MLV_draw_image(fond, 0, 0);
-        MLV_free_image(fond);
-    }
-
-    MLV_draw_text_with_font(150, 60, "Charger Partie", font_titre, MLV_COLOR_WHITE);
-    for (i = 0; i < NB_MAX; i++){
-        MLV_draw_adapted_text_box_with_font(
-            l.pos_x[i], l.pos_y[i],
-            l.textes[i],
-            font_boutons,
-            INTERLIGNE,
-            MLV_COLOR_WHITE, MLV_COLOR_BLACK, MLV_COLOR_WHITE,
-            MLV_TEXT_CENTER);
+    if(res->police_titre != NULL) MLV_draw_text_with_font(190, 60, "Sauvegarder", res->police_titre, MLV_COLOR_WHITE);
+    else MLV_draw_text(190, 60, "Sauvegarder", MLV_COLOR_WHITE);
+    
+    for (i = 0; i < NB_MAX_S_C; i++){
+        verification_font_exist_sauv_et_charg_mess_box(m->pos_x[i],m->pos_y[i],m->textes[i],res->police_bouton);
     }
     MLV_actualise_window();
 }
 
-void afficher_sauver(MLV_Font *font_titre, MLV_Font *font_boutons){
+void afficher_charger_p(Sauvegarde *m, Ressources *res){
     int i;
     int w = MLV_get_window_width();
     int h = MLV_get_window_height();
-    Sauvegarde l;
-    MLV_Image *fond;
-    l = init_interface_charger_p_sauver();
+    MLV_clear_window(MLV_COLOR_BLACK); /*Par défault si le fond ne charger pas on a un fond noir*/
+  
+    if (res->fond != NULL){ /*Si le fichier du fond existe on le charge*/
+        MLV_resize_image(res->fond, w, h);
+        MLV_draw_image(res->fond, 0, 0);
+    } 
 
-    MLV_clear_window(MLV_COLOR_BLACK);
-    fond = MLV_load_image("Ressources/30CF3D99-A218-4D1E-A230-D27B0C4E1571.jpg");
-    if (fond != NULL){
-        MLV_resize_image(fond, w, h);
-        MLV_draw_image(fond, 0, 0);
-        MLV_free_image(fond);
-    }
-
-    MLV_draw_text_with_font(130, 60, "Sauvegarder", font_titre, MLV_COLOR_WHITE);
-    for (i = 0; i < NB_MAX; i++){
-        MLV_draw_adapted_text_box_with_font(
-            l.pos_x[i], l.pos_y[i],
-            l.textes[i],
-            font_boutons,
-            INTERLIGNE,
-            MLV_COLOR_WHITE, MLV_COLOR_BLACK, MLV_COLOR_WHITE,
-            MLV_TEXT_CENTER);
+    if(res->police_titre != NULL) MLV_draw_text_with_font(150, 60, "Charger Partie", res->police_titre, MLV_COLOR_WHITE);
+    else MLV_draw_text(150, 60, "Charger Partie", MLV_COLOR_WHITE);
+    
+    for (i = 0; i < NB_MAX_S_C; i++){
+        verification_font_exist_sauv_et_charg_mess_box(m->pos_x[i],m->pos_y[i],m->textes[i],res->police_bouton);
     }
     MLV_actualise_window();
 }
+
 
 /* Ajout : attend un clic et renvoie le numero du slot choisi */
-int interagir_charger_p_sauver(MLV_Font *font_boutons){
-    int largeur[NB_MAX], hauteur[NB_MAX];
+int detecter_clic_sauv_et_charg(Sauvegarde *m, MLV_Font *font_boutons){
+    int largeur[NB_MAX_S_C], hauteur[NB_MAX_S_C];
     int mx, my, i;
     int e;
-    Slot slots[NB_MAX] = {Slot_1, Slot_2, Slot_3, Slot_4};
-    Sauvegarde l;
-    l = init_interface_charger_p_sauver();
+    Slot boutons[NB_MAX_S_C] = {Slot_1,Slot_2,Slot_3,Slot_4,Retour};
 
-    for (i = 0; i < NB_MAX; i++){
-        MLV_get_size_of_adapted_text_box_with_font(
-            l.textes[i], font_boutons, INTERLIGNE, &largeur[i], &hauteur[i]);
+    for (i = 0; i < NB_MAX_S_C; i++)
+    {
+        taille_boite_sauv_et_charg_mess_b(m->textes[i], font_boutons, &largeur[i], &hauteur[i]);
     }
 
     MLV_wait_mouse(&mx, &my);
     e = -1;
-    for (i = 0; i < NB_MAX; i++){
-        if (mx >= l.pos_x[i] && mx <= l.pos_x[i] + largeur[i] && my >= l.pos_y[i] && my <= l.pos_y[i] + hauteur[i]){
-            e = slots[i];
+    for (i = 0; i < NB_MAX_S_C; i++)
+    {
+        if (mx >= m->pos_x[i] && mx <= m->pos_x[i] + largeur[i] &&
+            my >= m->pos_y[i] && my <= m->pos_y[i] + hauteur[i])
+        {
+            e = boutons[i];
         }
     }
+
     return e;
 }
 
 /* Ajout : boucle jusqu'a ce qu'un slot valide soit choisi */
-int choisir_slot_chargement(MLV_Font *font_titre, MLV_Font *font_boutons){
+int choisir_slot_chargement(Ressources *res){
     int slot = -1;
-    afficher_charger_p_sauver(font_titre, font_boutons);
-    while (slot == -1) slot = interagir_charger_p_sauver(font_boutons);
+    Sauvegarde m;
+    init_sauvegarde_et_charger(&m);
+    afficher_charger_p(&m, res);
+    while (slot == -1) slot = detecter_clic_sauv_et_charg(&m,res->police_bouton);
     return slot;
 }
 
-int choisir_slot_sauvegarde(MLV_Font *font_titre, MLV_Font *font_boutons){
+int choisir_slot_sauvegarde(Ressources *res){
     int slot = -1;
-    afficher_sauver(font_titre, font_boutons);
-    while (slot == -1) slot = interagir_charger_p_sauver(font_boutons);
+    Sauvegarde m;
+    init_sauvegarde_et_charger(&m);
+    afficher_sauvegarder(&m,res);
+    while (slot == -1) slot = detecter_clic_sauv_et_charg(&m,res->police_bouton);
     return slot;
 }
 
@@ -255,63 +268,59 @@ int est_plein(int slot){
     return e;
 }
 
-void afficher_message_box(MLV_Font *font_boutons){
+
+void afficher_message_box(MessageBox *m, Ressources *res){
     int i;
     int w = MLV_get_window_width();
     int h = MLV_get_window_height();
-    MessageBox l;
-    MLV_Image *fond;
-    l = init_interface_message_box();
+    MLV_clear_window(MLV_COLOR_BLACK); /*Par défault si le fond ne charger pas on a un fond noir*/
+  
+    if (res->fond != NULL){ /*Si le fichier du fond existe on le charge*/
+        MLV_resize_image(res->fond, w, h);
+        MLV_draw_image(res->fond, 0, 0);
+    } 
 
-    MLV_clear_window(MLV_COLOR_BLACK);
-    fond = MLV_load_image("Ressources/30CF3D99-A218-4D1E-A230-D27B0C4E1571.jpg");
-    if (fond != NULL){
-        MLV_resize_image(fond, w, h);
-        MLV_draw_image(fond, 0, 0);
-        MLV_free_image(fond);
+    if(res->police_bouton != NULL){
+        MLV_draw_text_with_font(250, 60, "Sauvegarde pleine !", res->police_bouton, MLV_COLOR_WHITE);
+        MLV_draw_text_with_font(230, 115, "Voulez-vous l'ecraser ?", res->police_bouton, MLV_COLOR_WHITE); 
+    } 
+    else{
+        MLV_draw_text(240, 60, "Sauvegarde pleine !", MLV_COLOR_WHITE);
+        MLV_draw_text(220, 115, "Voulez-vous l'ecraser ?", MLV_COLOR_WHITE); 
     }
-
-    MLV_draw_text_with_font(210, 60, "Sauvegarde pleine !", font_boutons, MLV_COLOR_WHITE);
-    MLV_draw_text_with_font(165, 115, "Voulez-vous l'ecraser ?", font_boutons, MLV_COLOR_WHITE);
+    
     for (i = 0; i < NB_MAX_S; i++){
-        MLV_draw_adapted_text_box_with_font(
-            l.pos_x[i], l.pos_y[i],
-            l.textes[i],
-            font_boutons,
-            INTERLIGNE,
-            MLV_COLOR_WHITE, MLV_COLOR_BLACK, MLV_COLOR_WHITE,
-            MLV_TEXT_CENTER);
+        verification_font_exist_sauv_et_charg_mess_box(m->pos_x[i],m->pos_y[i],m->textes[i],res->police_bouton);
     }
     MLV_actualise_window();
 }
 
 
-int interagir_message_box(MLV_Font *font_boutons){
+int detect_clic_message_box(MessageBox *m, MLV_Font *font_boutons){
     int largeur[NB_MAX_S], hauteur[NB_MAX_S];
     int mx, my, i;
     int e;
     boutons_s etat[NB_MAX_S] = {Oui,Non};
-    MessageBox l;
-    l = init_interface_message_box();
 
     for (i = 0; i < NB_MAX_S; i++){
-        MLV_get_size_of_adapted_text_box_with_font(
-            l.textes[i], font_boutons, INTERLIGNE, &largeur[i], &hauteur[i]);
+        taille_boite_sauv_et_charg_mess_b(m->textes[i], font_boutons, &largeur[i], &hauteur[i]);
     }
 
     MLV_wait_mouse(&mx, &my);
     e = -1;
     for (i = 0; i < NB_MAX_S; i++){
-        if (mx >= l.pos_x[i] && mx <= l.pos_x[i] + largeur[i] && my >= l.pos_y[i] && my <= l.pos_y[i] + hauteur[i]){
+        if (mx >= m->pos_x[i] && mx <= m->pos_x[i] + largeur[i] && my >= m->pos_y[i] && my <= m->pos_y[i] + hauteur[i]){
             e = etat[i];
         }
     }
     return e;
 }
 
-int boucle_message_box(MLV_Font *font_boutons){
+int boucle_message_box(Ressources *res){
     int e = -1;
-    afficher_message_box(font_boutons);
-    while (e == -1) e = interagir_message_box(font_boutons);
+    MessageBox m;
+    init_message_box(&m);
+    afficher_message_box(&m,res);
+    while (e == -1) e = detect_clic_message_box(&m,res->police_bouton);
     return e;
 }

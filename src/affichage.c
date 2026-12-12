@@ -18,6 +18,10 @@ void afficher_ennemis(Partie *p, Ressources *res){
 }
 
 void afficher_jeu(Partie *p, Ressources *res){
+    victoire v;
+    defaite d;
+    init_def(&d);
+    init_vic(&v);
     MLV_clear_window(MLV_COLOR_BLACK);
     afficher_niveau(p->map, res->themes[p->theme_actuel]);
     afficher_trifolium(&p->bonus_jeu);
@@ -26,8 +30,7 @@ void afficher_jeu(Partie *p, Ressources *res){
     afficher_joueur(p->joueur, res->sprite_joueur);
     afficher_ennemis(p, res);
     afficher_hud(p->niveau, p->score, p->timer, res->police_bouton);
-    /* Repris de main : ecran de victoire ou de defaite avec ses boutons */
-    if (p->victoire_affichee) interface_victoire(res->police_titre, res->police_bouton);
-    else if (p->defaite_affichee) interface_defaite(res->police_titre, res->police_bouton);
+    if (p->victoire_affichee) afficher_victoire(&v, res);
+    else if (p->defaite_affichee) afficher_defaite(&d, res);
     MLV_actualise_window();
 }
