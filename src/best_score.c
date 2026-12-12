@@ -1,6 +1,8 @@
 #include "best_score.h"
 #include "sauvegarde.h"
 
+
+
 void maj_score(int t[], int score_actuel)
 {
     int i;
@@ -28,18 +30,40 @@ void enregistrer_score(int t[], int score){
     sauvegarder_best_scores(t);
 }
 
+void verification_font_exist_score(int x, int y, int nb, int s, MLV_Font *font_boutons) {
+    if (font_boutons != NULL)
+        MLV_draw_text_with_font( x, y, "-%d                                               Score : %d",font_boutons,
+            MLV_COLOR_WHITE,nb,s); /*Si le font réussi à charger adapted box a le parametre with_font*/
+    else
+        MLV_draw_text( x, y, "-%d                                               Score : %d",
+            MLV_COLOR_WHITE,nb,s); /*Sinon il n'a pas la parametre with_font donc police par défault*/
+}
+
 /* Ajout : affiche le classement des 10 meilleurs scores. */
-void interface_best_score(MLV_Font *font_titre, MLV_Font *font_boutons, int t[])
+void interface_best_score(Ressources *res, int t[])
 {
     int i, x = 200, y = 160, nb = 1;
     MLV_clear_window(MLV_COLOR_BLACK);
-    MLV_draw_text_with_font(120, 20, "Meilleurs  Scores", font_titre, MLV_COLOR_WHITE);
+
+    if(res->police_titre != NULL){
+        MLV_draw_text_with_font(120, 20, "Meilleurs  Scores", res->police_titre, MLV_COLOR_WHITE);
+        MLV_draw_text_with_font(0, 635, "Cliquez pour quitter", res->police_bouton, MLV_COLOR_WHITE);
+    }
+    else{
+        MLV_draw_text(120, 20, "Meilleurs  Scores", MLV_COLOR_WHITE);
+        MLV_draw_text(0, 635, "Cliquez pour quitter", MLV_COLOR_WHITE);
+    }
+
     for (i = 0; i < 9; i++)
     {
-        MLV_draw_text_with_font(x, y, "-%d                                               Score : %d", font_boutons, MLV_COLOR_WHITE, nb, t[i]);
+        verification_font_exist_score(x, y, nb, t[i], res->police_bouton);
         y += 40;
         nb++;
     }
-    MLV_draw_text_with_font(x, y, "-10                                           Score : %d", font_boutons, MLV_COLOR_WHITE, t[9]);
+
+    /*Obligé de l'enlever de la boucle... question esthétique...*/
+    if (res->police_bouton != NULL) MLV_draw_text_with_font(x, y, "-10                                           Score : %d", res->police_bouton, MLV_COLOR_WHITE, t[9]);
+    else MLV_draw_text(x, y, "-10                                           Score : %d", MLV_COLOR_WHITE, t[9]);
+
     MLV_actualise_window();
 }

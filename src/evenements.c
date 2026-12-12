@@ -14,12 +14,14 @@ void gerer_pause(Partie *p, Ressources *res)
     int etat_p;
     time_t debut_pause = time(NULL);
     int slot;
+    Pause m;
+    init_pause(&m);
     MLV_clear_window(MLV_COLOR_BLACK);
-    interface_pause(res->police_titre, res->police_bouton);
+    afficher_pause(&m,res);
     MLV_actualise_window();
     while (continue_p)
     {
-        etat_p = interagir_pause(res->police_bouton);
+        etat_p = detecter_clic_pause(&m,res->police_bouton);
         if (etat_p == Continuer)
         {
             /* Compense le temps passe en pause pour ne pas penaliser le timer */
@@ -28,27 +30,22 @@ void gerer_pause(Partie *p, Ressources *res)
         }
         else if (etat_p == Sauvegarder)
         {
-            slot = choisir_slot_sauvegarde(res->police_titre, res->police_bouton);
-            if (!est_plein(slot) ||
-                boucle_message_box(res->police_bouton) == Oui){
+            slot = choisir_slot_sauvegarde(res);
+            if ((!est_plein(slot) ||
+                boucle_message_box(res) == Oui) && (slot >= 1 && slot <= 4)){
                 sauvegarder_partie(p, slot);
             }
             /* On reaffiche l'ecran de pause et efface par l'ecran des slots */
             MLV_clear_window(MLV_COLOR_BLACK);
-            interface_pause(res->police_titre, res->police_bouton);
+            afficher_pause(&m,res);
             MLV_actualise_window();
         }
-        else if (etat_p == Menu)
+        else if (etat_p == menu)
         {
             enregistrer_score(p->best_score, p->score);
             continue_p = 0;
-            p->mtop = 1;
+            interagir_menu(p,res);
         }
-    }
-    if (p->mtop == 1)
-    {
-        p->mtop = 0;
-        interagir_menu(p, res);
     }
 }
 
@@ -97,25 +94,28 @@ void gerer_evenements(Partie *p, Ressources *res)
 {
     int choix_d;
     int choix_v;
+    defaite d;
+    victoire v;
+
+    init_def(&d);
+    init_vic(&v);
     gerer_pose_bombe(p);
     if (p->defaite_affichee)
     {
-        choix_d = interagir_d(res->police_bouton);
+        choix_d = detecter_clic_defaite(&d, res->police_bouton);
         if (choix_d == Rejouer)
         {
             demarrer_niveau_1(p);
         }
         else if (choix_d == Menu_principale_d)
         {
-            {
-                enregistrer_score(p->best_score, p->score);
-                interagir_menu(p, res);
-            }
+            enregistrer_score(p->best_score, p->score);
+            interagir_menu(p, res);
         }
     }
     if (p->victoire_affichee)
     {
-        choix_v = interagir_v(res->police_bouton);
+        choix_v = detecter_clic_victoire(&v, res->police_bouton);
         if (choix_v == Continuer_v)
         {
             demarrer_niveau_aleatoire(p);
