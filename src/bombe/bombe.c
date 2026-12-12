@@ -71,62 +71,65 @@ void afficher_bombe(bombe bombe, int bonus_actif)
                 45,
                 centre_x - 45 / 2,
                 centre_y - 45 / 2);
-            return;
         }
+        else
+        {
+            rayon = (int)(10.0 + (secondes_ignite / T_IGNITE) * (TAILLE_CASE / 2));
+            if (rayon > TAILLE_CASE)
+                rayon = TAILLE_CASE;
 
-        rayon = (int)(10.0 + (secondes_ignite / T_IGNITE) * (TAILLE_CASE / 2));
-        if (rayon > TAILLE_CASE)
-            rayon = TAILLE_CASE;
-
-        MLV_draw_filled_circle(centre_x, centre_y, rayon, MLV_COLOR_ORANGE);
-        MLV_draw_filled_circle(
-            centre_x,
-            centre_y,
-            rayon * 2 / 3,
-            MLV_COLOR_YELLOW);
-        MLV_draw_filled_circle(
-            centre_x,
-            centre_y,
-            rayon / 3,
-            MLV_COLOR_RED);
-        return;
+            MLV_draw_filled_circle(centre_x, centre_y, rayon, MLV_COLOR_ORANGE);
+            MLV_draw_filled_circle(
+                centre_x,
+                centre_y,
+                rayon * 2 / 3,
+                MLV_COLOR_YELLOW);
+            MLV_draw_filled_circle(
+                centre_x,
+                centre_y,
+                rayon / 3,
+                MLV_COLOR_RED);
+        }
     }
-
-    sprite = bonus_actif && sprite_bombe_bonus != NULL
-                 ? sprite_bombe_bonus
-                 : sprite_bombe;
-
-    if (sprite == NULL)
+    else
     {
-        MLV_draw_filled_circle(
-            centre_x,
-            centre_y,
-            (TAILLE_CASE / 2) - 4,
-            MLV_COLOR_BLACK);
-        return;
+        sprite = bonus_actif && sprite_bombe_bonus != NULL
+                     ? sprite_bombe_bonus
+                     : sprite_bombe;
+
+        if (sprite == NULL)
+        {
+            MLV_draw_filled_circle(
+                centre_x,
+                centre_y,
+                (TAILLE_CASE / 2) - 4,
+                MLV_COLOR_BLACK);
+        }
+        else
+        {
+            clock_gettime(CLOCK_MONOTONIC, &maintenant);
+            secondes = (maintenant.tv_sec - bombe.temps_pose.tv_sec) + (maintenant.tv_nsec - bombe.temps_pose.tv_nsec) / 1e9;
+
+            /*
+             * Répartit toutes les frames sur la durée totale de la bombe.
+             *
+             */
+            frame = (int)(secondes / T_MAX * FRAMES_MECHE);
+            if (frame >= FRAMES_MECHE)
+                frame = FRAMES_MECHE - 1;
+            if (frame < 0)
+                frame = 0;
+
+            MLV_draw_partial_image(
+                sprite,
+                frame * 45,
+                0,
+                45,
+                45,
+                centre_x - 45 / 2,
+                centre_y - 45 / 2);
+        }
     }
-
-    clock_gettime(CLOCK_MONOTONIC, &maintenant);
-    secondes = (maintenant.tv_sec - bombe.temps_pose.tv_sec) + (maintenant.tv_nsec - bombe.temps_pose.tv_nsec) / 1e9;
-
-    /*
-     * Répartit toutes les frames sur la durée totale de la bombe.
-     * Avec 6 frames et T_MAX = 1 secondes, chaque frame dure environ 166 ms.
-     */
-    frame = (int)(secondes / T_MAX * FRAMES_MECHE);
-    if (frame >= FRAMES_MECHE)
-        frame = FRAMES_MECHE - 1;
-    if (frame < 0)
-        frame = 0;
-
-    MLV_draw_partial_image(
-        sprite,
-        frame * 45,
-        0,
-        45,
-        45,
-        centre_x - 45 / 2,
-        centre_y - 45 / 2);
 }
 
 /*timespec contient
@@ -137,7 +140,9 @@ int bombe_expiree(bombe *b)
     struct timespec now;
     double secondes;
     double secondes_ignite;
+    int expiree;
 
+    expiree = 0;
     clock_gettime(CLOCK_MONOTONIC, &now);
     /*Les nano secondes passé sont utilisé pour L'EXACTITUDE de du calcul de secondes passé pour eviter les bypass*/
     secondes = (now.tv_sec - b->temps_pose.tv_sec) + (now.tv_nsec - b->temps_pose.tv_nsec) / 1e9;
@@ -157,11 +162,11 @@ int bombe_expiree(bombe *b)
         {
             b->b.est_en_vie = 0;
             b->state = BOMBE_MECHE;
-            return 1;
+            expiree = 1;
         }
     }
 
-    return 0;
+    return expiree;
 }
 
 void placer_bombe(bombe *bom, entite j)

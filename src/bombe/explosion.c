@@ -105,42 +105,42 @@ void afficher_explosion(const explosion *exp)
     struct timespec maintenant;
     double secondes_ecoulees;
 
-    if (exp->active == 0)
-        return;
-
-    if (sprite_explosion != NULL)
+    if (exp->active != 0)
     {
-        clock_gettime(CLOCK_MONOTONIC, &maintenant);
-        secondes_ecoulees =
-            (maintenant.tv_sec - exp->temps_apparition.tv_sec) +
-            (maintenant.tv_nsec - exp->temps_apparition.tv_nsec) / 1e9;
-        if (secondes_ecoulees < 0.0)
-            secondes_ecoulees = 0.0;
-
-        frame = (int)(secondes_ecoulees / DUREE_EXPLOSION * FRAMES_EXPLOSION);
-        if (frame >= FRAMES_EXPLOSION)
-            frame = FRAMES_EXPLOSION - 1;
-    }
-
-    for (i = 0; i < exp->nb_cases; i++)
-    {
-        x = exp->cases[i].colonne * TAILLE_CASE;
-        y = exp->cases[i].ligne * TAILLE_CASE;
         if (sprite_explosion != NULL)
         {
-            MLV_draw_partial_image(
-                sprite_explosion,
-                frame * TAILLE_CASE,
-                0,
-                TAILLE_CASE,
-                TAILLE_CASE,
-                x,
-                y);
+            clock_gettime(CLOCK_MONOTONIC, &maintenant);
+            secondes_ecoulees =
+                (maintenant.tv_sec - exp->temps_apparition.tv_sec) +
+                (maintenant.tv_nsec - exp->temps_apparition.tv_nsec) / 1e9;
+            if (secondes_ecoulees < 0.0)
+                secondes_ecoulees = 0.0;
+
+            frame = (int)(secondes_ecoulees / DUREE_EXPLOSION * FRAMES_EXPLOSION);
+            if (frame >= FRAMES_EXPLOSION)
+                frame = FRAMES_EXPLOSION - 1;
         }
-        else
+
+        for (i = 0; i < exp->nb_cases; i++)
         {
-            MLV_draw_filled_rectangle(x, y, TAILLE_CASE, TAILLE_CASE,
-                                      MLV_COLOR_ORANGE);
+            x = exp->cases[i].colonne * TAILLE_CASE;
+            y = exp->cases[i].ligne * TAILLE_CASE;
+            if (sprite_explosion != NULL)
+            {
+                MLV_draw_partial_image(
+                    sprite_explosion,
+                    frame * TAILLE_CASE,
+                    0,
+                    TAILLE_CASE,
+                    TAILLE_CASE,
+                    x,
+                    y);
+            }
+            else
+            {
+                MLV_draw_filled_rectangle(x, y, TAILLE_CASE, TAILLE_CASE,
+                                          MLV_COLOR_ORANGE);
+            }
         }
     }
 }
