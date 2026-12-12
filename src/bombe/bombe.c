@@ -1,5 +1,6 @@
-#include "constante.h"
 #include "bombe.h"
+#include "constante.h"
+#include <MLV/MLV_all.h>
 
 static MLV_Image *sprite_bombe = NULL;
 static MLV_Image *sprite_bombe_bonus = NULL;

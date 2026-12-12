@@ -1,5 +1,5 @@
-#ifndef PARTIE_H
-#define PARTIE_H
+#ifndef _PARTIE_H_
+#define _PARTIE_H_
 #include "types_jeu.h"
 
 /* Initialise tous les champs de Partie a leurs valeurs de depart. */

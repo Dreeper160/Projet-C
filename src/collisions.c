@@ -1,10 +1,8 @@
 #include "collisions.h"
 #include "ennemi.h"
-#include "sauvegarde.h"
 #include "victoire_defaite.h"
 #include "bombe/explosion.h"
 #include "bombe/bonus.h"
-#include "hud.h"
 #include "best_score.h"
 #include "temps.h"
 

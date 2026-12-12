@@ -2,6 +2,7 @@
 #define _VICTOIRE_DEFAITE_H_
 #include "constante.h"
 #include "entite.h"
+#include <MLV/MLV_all.h>
 
 /* Repris de main : boutons de l'ecran de defaite */
 typedef struct{

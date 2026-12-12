@@ -1,11 +1,10 @@
-#include <MLV/MLV_all.h>
-#include "constante.h"
 #include "pause.h"
+#include "constante.h"
 
 void interface_pause(MLV_Font *font_titre,MLV_Font *font_boutons){
     int pos_x[NB_MAX] = {260, 250, 230};
     int pos_y[NB_MAX] = {180, 280, 380};
-    char *textes[NB_MAX] = {"Continuer", "Sauvegarder", "Menu principale"};
+    char *textes[NB_MAX] = {"Continuer", "Sauvegarder", "Menu principal"};
     int i;
     MLV_draw_text_with_font(270, 80, "Pause", font_titre, MLV_COLOR_WHITE);
     for (i = 0; i < NB_MAX - 1; i++){

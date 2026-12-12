@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include "ressources.h"
 #include "joueur.h"
 #include "ennemi.h"
@@ -6,14 +5,15 @@
 #include "bombe/bombe.h"
 #include "bombe/explosion.h"
 #include "bombe/bonus.h"
+#include "menu_du_jeu.h"
 
-int charger_ressources(Ressources *res)
+void charger_ressources(Ressources *res)
 {
     int i;
-    /* Mise a NULL preventive pour une liberation sure en cas d'erreur */
     res->sprite_joueur = NULL;
     res->police_bouton = NULL;
     res->police_titre = NULL;
+    res->fond = NULL;
     for (i = 0; i < 3; i++)
     {
         res->sprites_ennemis[i] = NULL;
@@ -24,31 +24,20 @@ int charger_ressources(Ressources *res)
     charger_images_bombe();
     charger_images_explosion();
     charger_images_trifolium();
-    res->police_bouton = MLV_load_font(FONT, 20);
-    res->police_titre = MLV_load_font(FONT, 50);
-    if (res->police_bouton == NULL || res->police_titre == NULL)
-    {
-        fprintf(stderr, "Erreur : impossible de charger la police (%s).\n", FONT);
-        liberer_ressources(res);
-        return -1;
-    }
-    return 0;
+    charger_fond_et_police(res);
 }
 
 void liberer_ressources(Ressources *res)
 {
     int i;
-    if (res->police_bouton != NULL)
-        MLV_free_font(res->police_bouton);
-    if (res->police_titre != NULL)
-        MLV_free_font(res->police_titre);
-    liberer_images_joueur(res->sprite_joueur);
-    liberer_images_bombe();
-    liberer_images_explosion();
-    liberer_images_trifolium();
     for (i = 0; i < 3; i++)
     {
         liberer_images_niveau(&res->themes[i]);
         liberer_images_ennemi(res->sprites_ennemis[i]);
     }
+    liberer_images_joueur(res->sprite_joueur);
+    liberer_images_bombe();
+    liberer_images_explosion();
+    liberer_images_trifolium();
+    liberer_fond_et_police(res);
 }

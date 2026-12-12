@@ -1,5 +1,7 @@
+#include "ennemi.h"
 #include "constante.h"
 #include "entite.h"
+#include <stdlib.h>
 
 
 /*Ces fonctions ressemble pratiquement toute aux fonction du fichier joueur.c (à une fonction près). S/o samy 
@@ -47,7 +49,7 @@ void afficher_ennemi(entite e, MLV_Image *sprite_ennemi) {
         direction = 1;
     }
 
-    if (sprite_ennemi == NULL) MLV_draw_filled_rectangle(e.pos.x - (largeur / 2), e.pos.y - (hauteur / 2), largeur, hauteur, MLV_COLOR_BLUE);
+    if (sprite_ennemi == NULL) MLV_draw_filled_rectangle(e.pos.x - (largeur / 2), e.pos.y - (hauteur / 2), largeur, hauteur, MLV_COLOR_BLACK);
     else {
         MLV_draw_partial_image(
             sprite_ennemi,

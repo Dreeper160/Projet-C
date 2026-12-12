@@ -1,5 +1,5 @@
-#ifndef _EXPLOSION_H
-#define _EXPLOSION_H
+#ifndef _EXPLOSION_H_
+#define _EXPLOSION_H_
 #include "entite.h"
 #include <time.h>
 #include "bombe.h"

@@ -1,9 +1,8 @@
-#ifndef _ENNEMI_H
-#define _ENNEMI_H
+#ifndef _ENNEMI_H_
+#define _ENNEMI_H_
 #include "constante.h"
 #include "entite.h"
 #include <MLV/MLV_all.h>
-#include <stdlib.h>
 
 void init_ennemi(entite *e, int x_depart, int y_depart);
 void charger_images_ennemi(MLV_Image **sprite_ennemi, int n);

@@ -1,6 +1,7 @@
-#ifndef EVENEMENTS_H
-#define EVENEMENTS_H
+#ifndef _EVENEMENTS_H_
+#define _EVENEMENTS_H_
 #include "types_jeu.h"
+#include "ressources.h"
 
 /* Met la partie en pause et attend le choix du joueur. */
 void gerer_pause(Partie *p, Ressources *res);
@@ -8,8 +9,6 @@ void gerer_pause(Partie *p, Ressources *res);
 void gerer_directions_et_pause(Partie *p, Ressources *res);
 /* Gere la pose de bombe avec anti-rebond sur la touche E. */
 void gerer_pose_bombe(Partie *p);
-/* Raccourci de test : detruit tous les murs cassables et ennemis. */
-void forcer_victoire_test(Partie *p);
 /* Recupere et traite toutes les commandes clavier pour l'image courante. */
 void gerer_evenements(Partie *p, Ressources *res);
 

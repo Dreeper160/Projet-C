@@ -1,15 +1,11 @@
 #include "sauvegarde.h"
-#include "constante.h"
-#include "entite.h"
-#include "level.h"
-#include "types_jeu.h"
 #include "gestion_lvl.h"
 #include <stdio.h>
+#include <time.h>
 
 int sauvegarder_partie(Partie *p, int slot){
     int i, l;
     FILE *f = NULL;
-    FILE *s = NULL;
     char *fichiers[4] = {
         "saves/sauvegarde1.txt",
         "saves/sauvegarde2.txt",
@@ -25,11 +21,6 @@ int sauvegarder_partie(Partie *p, int slot){
         fprintf(stderr, "Erreur ouverture sauvegarde\n");
         return -1;
     }
-    if ((s = fopen("saves/best_score.txt", "w")) == NULL) {
-        fprintf(stderr, "Erreur ouverture sauvegarde\n");
-        fclose(f);
-        return -1;
-    }
     fprintf(f,"%d %f %f %d %d %d\n", p->joueur.est_en_vie, p->joueur.pos.x, p->joueur.pos.y, p->joueur.direction, p->joueur.en_mouvement, p->joueur.frame_actuelle);
     fprintf(f,"%d\n", p->nb_ennemis);
     for(i = 0; i < p->nb_ennemis; i++) fprintf(f,"%d %f %f %d %d %d\n", p->ennemis[i].est_en_vie, p->ennemis[i].pos.x, p->ennemis[i].pos.y, p->ennemis[i].direction, p->ennemis[i].en_mouvement, p->ennemis[i].frame_actuelle);
@@ -40,15 +31,14 @@ int sauvegarder_partie(Partie *p, int slot){
     }
     fprintf(f,"%d\n", p->niveau);
     fprintf(f,"%d\n", p->theme_actuel);
+    fprintf(f, "%d\n", p->score);
     fclose(f);
-    fclose(s);
     return 0;
 }
 
 int charger_partie(Partie *p, int slot){
     int i, j;
     FILE *f = NULL;
-    FILE *s = NULL;
     char *fichiers[4] = {
         "saves/sauvegarde1.txt",
         "saves/sauvegarde2.txt",
@@ -64,11 +54,6 @@ int charger_partie(Partie *p, int slot){
         fprintf(stderr, "Erreur ouverture sauvegarde\n");
         return -1;
     }
-    if ((s = fopen("saves/best_score.txt", "r")) == NULL) {
-        fprintf(stderr, "Erreur ouverture sauvegarde\n");
-        fclose(f);
-        return -1;
-    }
     fscanf(f,"%d %f %f %d %d %d\n", &p->joueur.est_en_vie, &p->joueur.pos.x, &p->joueur.pos.y, &p->joueur.direction, &p->joueur.en_mouvement, &p->joueur.frame_actuelle);
     p->joueur.vitesse_anim = MLV_get_time();
     fscanf(f,"%d",&p->nb_ennemis);
@@ -82,6 +67,7 @@ int charger_partie(Partie *p, int slot){
     }
     fscanf(f,"%d\n", &p->niveau);
     fscanf(f,"%d\n", &p->theme_actuel);
+    if (fscanf(f, "%d", &p->score) != 1) p->score = 0;
 
     reinitialiser_etat_niveau(p);
 
@@ -92,7 +78,6 @@ int charger_partie(Partie *p, int slot){
     else p->afficher_e = 0;
     p->debut_niveau = time(NULL) - (p->temps_max - p->timer); /* Soustrait le temps deja ecoule (temps_max - timer) pour reprendre le chrono sans le reinitialiser */
     fclose(f);
-    fclose(s);
     return 0;
 }
 
@@ -327,7 +312,6 @@ int interagir_message_box(MLV_Font *font_boutons){
 int boucle_message_box(MLV_Font *font_boutons){
     int e = -1;
     afficher_message_box(font_boutons);
-    MLV_actualise_window();
     while (e == -1) e = interagir_message_box(font_boutons);
     return e;
 }
