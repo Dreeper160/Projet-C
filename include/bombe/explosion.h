@@ -22,19 +22,19 @@ typedef struct
     struct timespec temps_apparition;        /** Heure d'apparition, avec CLOCK_MONOTONIC. */
 } explosion;
 /**
- * @brief
+ * @brief Charge les images utilisees pour afficher les explosions.
  *
- * @param exp
- * @param b
- * @param map
  */
 void charger_images_explosion(void);
 void liberer_images_explosion(void);
+/* Execute une explosion depuis la bombe et met a jour les murs touches. */
 int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES], bonus *bonus_jeu);
+/* Indique si une entite se trouve dans une case touchee par l'explosion. */
 int entite_touche_explosion(const explosion *exp, const entite *e);
+/* Desactive une explosion lorsque sa duree d'affichage est ecoule. */
 void actualiser_explosion(explosion *exp);
 /**
- * @brief
+ * @brief Affiche toutes les cases actuellement touchees par l'explosion.
  *
  * @param exp represente l'explosion
  */

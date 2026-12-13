@@ -21,7 +21,7 @@ typedef struct
 {
     bonus_trifolium trefle;
     effet_trifolium effet;
-    int forcer_prochain_drop; /* Ajout : passe a 1 quand la touche P force le prochain drop */
+    int forcer_prochain_drop; /* passe a 1 quand la touche P force le prochain drop */
 } bonus;
 void initialiser_bonus(bonus *b);
 int spawn_trifolium(bonus *b, int ligne, int colonne);

@@ -48,20 +48,16 @@ make clean # pour nettoyer
 
 ## Limites connues
 - Les touches ne sont pas modifiables.
-- La musique du jeu a été désactivé car leur lecture provoquait une erreur mémoire dans la chaine audio utilisé par MLV. AdressSanitizer détecte une lecture hors limites dans SDL_mixer pendant l'encodage de fichier audio. Pour eviter des crash intempestifs nous avaons préférer retirer entirement la musique.
+- La musique du jeu a été désactivée car sa lecture provoquait une erreur mémoire dans la chaîne audio utilisée par MLV. AddressSanitizer détectait une lecture hors limites dans SDL_mixer. Pour éviter les crashs intempestifs, la musique a été retirée entièrement.
 ## How to play
 
 ### Gameplay classique
 Le jeu se joue de manière relativement simple :
 
-- ZQSD : Haut-Bas-Gauche-Droite
+- ZQSD ou les flèches : Haut-Bas-Gauche-Droite
 - E : placer une bombe (une bombe à la fois)
 - Échap : pause
 
 ### Debug
 
 - R : passer au niveau suivant (niveau aléatoire).
-- N : revenir au niveau 1.
-- K : sauvegarder la partie dans le slot 1.
-- L : charger la partie du slot 1.
-- P : garantir le prochain drop de trèfle. Si un bonus est déjà visible ou actif, la demande reste en attente.

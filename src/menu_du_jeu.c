@@ -101,7 +101,7 @@ void interagir_menu(Partie *p, Ressources *res){
             en_menu = 0;
         }
         else if (etat_jeu == charger){
-            /* Ajout : choix du slot de chargement repris de main */
+            /* choix du slot de chargement repris de main */
             slot = choisir_slot_chargement(res);
             if (slot >=1 && slot <=4){ /*Si slot = 5 on sort du if Retour = 5*/
                 if (charger_partie(p, slot) == 0 ){
@@ -110,7 +110,7 @@ void interagir_menu(Partie *p, Ressources *res){
             }
         }
         else if (etat_jeu == meilleurs_score){
-            /* Ajout : ecran des meilleurs scores repris de main */
+            /* ecran des meilleurs scores repris de main */
             interface_best_score(res, p->best_score);
             MLV_wait_mouse(&mx, &my);
         }

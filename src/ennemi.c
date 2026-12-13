@@ -4,9 +4,6 @@
 #include <stdlib.h>
 
 
-/*Ces fonctions ressemble pratiquement toute aux fonction du fichier joueur.c (à une fonction près). S/o samy 
-pour les travaux !*/
-
 void init_ennemi(entite *e, int x_depart, int y_depart) {
     e->pos.x = x_depart * TAILLE_CASE + TAILLE_CASE / 2.0;
     e->pos.y = y_depart * TAILLE_CASE + TAILLE_CASE / 2.0;

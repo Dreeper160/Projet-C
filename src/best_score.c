@@ -7,6 +7,7 @@ void maj_score(int t[], int score_actuel)
 {
     int i;
     int res = 0;
+    /* Le tableau est trie par ordre decroissant et conserve les dix meilleurs scores. */
     if (score_actuel <= t[9])
         res = 1;
     for (i = 0; i < 10 && res != 1; i++)
@@ -39,7 +40,7 @@ void verification_font_exist_score(int x, int y, int nb, int s, MLV_Font *font_b
             MLV_COLOR_WHITE,nb,s); /*Sinon il n'a pas la parametre with_font donc police par défault*/
 }
 
-/* Ajout : affiche le classement des 10 meilleurs scores. */
+/* affiche le classement des 10 meilleurs scores. */
 void interface_best_score(Ressources *res, int t[])
 {
     int i, x = 200, y = 160, nb = 1;
@@ -61,7 +62,7 @@ void interface_best_score(Ressources *res, int t[])
         nb++;
     }
 
-    /*Obligé de l'enlever de la boucle... question esthétique...*/
+    /* Affiche separement le dixieme score pour conserver une numerotation allant de 1 a 10. */
     if (res->police_bouton != NULL) MLV_draw_text_with_font(x, y, "-10                                           Score : %d", res->police_bouton, MLV_COLOR_WHITE, t[9]);
     else MLV_draw_text(x, y, "-10                                           Score : %d", MLV_COLOR_WHITE, t[9]);
 

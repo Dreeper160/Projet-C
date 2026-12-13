@@ -33,13 +33,7 @@ int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES]
     int centre_ligne = (int)(b->b.pos.y / TAILLE_CASE);
     int centre_colonne = (int)(b->b.pos.x / TAILLE_CASE);
     rayon = b->rayon;
-    /**
-     * chaque direction est representé par un nombre si possible un jour je ferai mieux
-     * haut : 0
-     * bas : 1
-     * gauche : 2
-     * droite: 3
-     */
+    /* Parcourt chaque direction numerotee : haut 0, bas 1, gauche 2, droite 3. */
     nb_bloc_casser = 0;
     exp->nb_cases = 0;
 
@@ -72,6 +66,7 @@ int executer_explosion(explosion *exp, const bombe *b, int map[LIGNES][COLONNES]
             }
             else if (map[ligne][colonne] == 2)
             {
+                /* Le mur incassable arretera l'explosion dans cette direction. */
                 bloque = 1;
             }
             else

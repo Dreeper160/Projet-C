@@ -44,10 +44,10 @@ void liberer_images_bombe(void);
  */
 void placer_bombe(bombe *bom, entite j);
 /**
- * @brief
+ * @brief Verifie les etapes de vie de la bombe et retourne 1 lorsqu'elle expire.
  *
- * @param b Récupere la bombe qui doit disparaitre
- * @return int
+ * @param bom Bombe dont le minuteur doit etre mis a jour.
+ * @return 1 si la bombe doit produire une explosion, 0 sinon.
  */
 int bombe_expiree(bombe *bom);
 /**

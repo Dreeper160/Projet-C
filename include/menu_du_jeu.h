@@ -9,7 +9,7 @@ typedef enum{
     quitter = 0,
     jouer = 1,
     charger = 2,
-    meilleurs_score = 3, /* Ajout : remplace Options par Meilleurs Scores */
+    meilleurs_score = 3, /* remplace Options par Meilleurs Scores */
     menu_pause = 4
 }Boutons_Menu;
 

@@ -6,7 +6,7 @@ void afficher_hud(int lvl, int score, int timer, MLV_Font *font_hud){
     if (timer < 0) timer = 0;
     min = timer / 60;
     sec = timer % 60;
-    /* Ajout : bandeau sombre semi-transparent (alpha 160) pour garder le texte lisible sur les murs */
+    /* bandeau sombre semi-transparent (alpha 160) pour garder le texte lisible sur les murs */
     MLV_draw_filled_rectangle(0, 0, COLONNES * TAILLE_CASE, TAILLE_CASE, MLV_rgba(0, 0, 0, 160));
     if(font_hud != NULL){
         MLV_draw_text_with_font(20, 12, "Level %d", font_hud, MLV_COLOR_WHITE, lvl);

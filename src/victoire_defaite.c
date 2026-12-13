@@ -3,6 +3,7 @@
 int verif_victoire(int map[LIGNES][COLONNES], int nb_ennemis){
     int i, j;
     int res = 0;
+    /* Cette fonction retourne 1 tant que la victoire n'est pas obtenue. */
     for (i = 0; i < LIGNES; i++){
         for (j = 0; j < COLONNES; j++) if (map[i][j] == 1) res = 1;
     }
@@ -16,7 +17,7 @@ int verif_defaite(int t, entite j){
     return res;
 }
 
-/* Repris de main : positions et textes des boutons de defaite */
+/* positions et textes des boutons de defaite */
 void init_def(defaite *m){
     int i;
     int pos_x_v[NB_MAX_V_D] = {270, 230};
@@ -98,7 +99,7 @@ void afficher_defaite(defaite *m, Ressources *res){
     MLV_actualise_window();
 }
 
-/* Repris de main : attend un clic et renvoie le bouton choisi (-1 sinon) */
+/* attend un clic et renvoie le bouton choisi (-1 sinon) */
 int detecter_clic_defaite(defaite *m, MLV_Font *font_boutons){
     int largeur[NB_MAX_V_D], hauteur[NB_MAX_V_D];
     int mx, my, i;
@@ -124,7 +125,7 @@ int detecter_clic_defaite(defaite *m, MLV_Font *font_boutons){
     return e;
 }
 
-/* Repris de main : attend un clic et renvoie le bouton choisi (-1 sinon) */
+/* attend un clic et renvoie le bouton choisi (-1 sinon) */
 int detecter_clic_victoire(victoire *m, MLV_Font *font_boutons){
     int largeur[NB_MAX_V_D], hauteur[NB_MAX_V_D];
     int mx, my, i;

@@ -7,7 +7,7 @@
 int sauvegarder_partie(Partie *p, int slot);
 int charger_partie(Partie *p, int slot);
 
-/* Ajout : interface de choix des 4 slots, reprise de main */
+/* interface de choix des 4 slots, reprise de main */
 typedef struct {
     int pos_x[NB_MAX_S_C];
     int pos_y[NB_MAX_S_C];

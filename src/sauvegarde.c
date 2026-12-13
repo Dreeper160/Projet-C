@@ -54,6 +54,7 @@ int charger_partie(Partie *p, int slot){
         fprintf(stderr, "Erreur ouverture sauvegarde\n");
         return -1;
     }
+    /* Lit les entites, le timer, la grille, le niveau, le theme puis le score dans cet ordre. */
     fscanf(f,"%d %f %f %d %d %d\n", &p->joueur.est_en_vie, &p->joueur.pos.x, &p->joueur.pos.y, &p->joueur.direction, &p->joueur.en_mouvement, &p->joueur.frame_actuelle);
     p->joueur.vitesse_anim = MLV_get_time();
     fscanf(f,"%d",&p->nb_ennemis);
@@ -81,7 +82,7 @@ int charger_partie(Partie *p, int slot){
     return 0;
 }
 
-/* Ajout : initialise la grille des 4 slots, reprise de main */
+/* initialise la grille des 4 slots, reprise de main */
 void init_sauvegarde_et_charger(Sauvegarde *m){
     int i;
     int pos_x[NB_MAX_S_C] = {180, 380, 180, 380,0};
@@ -107,7 +108,7 @@ void init_message_box(MessageBox *m){
 }
 
 
-/* Ajout : affiche l'ecran de choix des 4 slots */
+/* affiche l'ecran de choix des 4 slots */
 void verification_font_exist_sauv_et_charg_mess_box(int x, int y, char *textes, MLV_Font *font_boutons){
     if(font_boutons != NULL){
             MLV_draw_adapted_text_box_with_font(
@@ -176,7 +177,7 @@ void afficher_charger_p(Sauvegarde *m, Ressources *res){
 }
 
 
-/* Ajout : attend un clic et renvoie le numero du slot choisi */
+/* attend un clic et renvoie le numero du slot choisi */
 int detecter_clic_sauv_et_charg(Sauvegarde *m, MLV_Font *font_boutons){
     int largeur[NB_MAX_S_C], hauteur[NB_MAX_S_C];
     int mx, my, i;
@@ -202,7 +203,7 @@ int detecter_clic_sauv_et_charg(Sauvegarde *m, MLV_Font *font_boutons){
     return e;
 }
 
-/* Ajout : boucle jusqu'a ce qu'un slot valide soit choisi */
+/* boucle jusqu'a ce qu'un slot valide soit choisi */
 int choisir_slot_chargement(Ressources *res){
     int slot = -1;
     Sauvegarde m;

@@ -31,7 +31,7 @@ int spawn_trifolium(bonus *b, int ligne, int colonne)
         b->trefle.visible = 1;
         b->trefle.ligne = ligne;
         b->trefle.colonne = colonne;
-        b->forcer_prochain_drop = 0; /* Ajout : la demande de drop force est consommee */
+        b->forcer_prochain_drop = 0; /* la demande de drop force est consommee */
         clock_gettime(CLOCK_MONOTONIC, &b->trefle.apparition);
     }
 
