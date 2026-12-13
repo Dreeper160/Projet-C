@@ -18,7 +18,6 @@ void gerer_pause(Partie *p, Ressources *res)
     init_pause(&m);
     MLV_clear_window(MLV_COLOR_BLACK);
     afficher_pause(&m,res);
-    MLV_actualise_window();
     while (continue_p)
     {
         etat_p = detecter_clic_pause(&m,res->police_bouton);
