@@ -30,6 +30,11 @@
 #define FRAMES_IGNITE 5
 #define T_IGNITE 0.250      /* Le temps d'ignition */
 #define DUREE_EXPLOSION 0.5 /** Durée d'affichage, en secondes. */
+#define HAUT 0
+#define BAS 1
+#define GAUCHE 2
+#define DROITE 3
+#define FRAMES_EXPLOSION 12
 /*score*/
 #define SCORE_MORT_ENNEMI 150
 #define SCORE_MUR_DETRUIT 50

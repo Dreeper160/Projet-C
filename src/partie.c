@@ -52,13 +52,13 @@ void mettre_a_jour_bombes_et_bonus(Partie *p)
 /* Deplace tous les ennemis encore vivants sur le plateau */
 void deplacer_tous_les_ennemis(Partie *p)
 {
-    int j;
+    int i;
     if (p->afficher_e)
     {
-        for (j = 0; j < p->nb_ennemis; j++)
+        for (i = 0; i < p->nb_ennemis; i++)
         {
-            if (p->ennemis[j].est_en_vie)
-                deplacer_ennemi(&p->ennemis[j], p->map);
+            if (p->ennemis[i].est_en_vie)
+                deplacer_ennemi(&p->ennemis[i], p->map);
         }
     }
 }

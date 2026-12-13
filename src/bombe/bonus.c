@@ -4,6 +4,7 @@
 #include <MLV/MLV_all.h>
 
 static MLV_Image *sprite_trifolium = NULL;
+
 void initialiser_bonus(bonus *b)
 {
     b->trefle.visible = 0;
@@ -18,7 +19,7 @@ int spawn_trifolium(bonus *b, int ligne, int colonne)
     /* Un seul trefle peut etre present a la fois */
     peut_spawn = b->effet.actif == 0 && b->trefle.visible == 0;
 
-    /* La touche P force le prochain drop, sinon tirage aleatoire */
+    /* force le prochain drop, sinon tirage aleatoire */
     if (peut_spawn != 0 && b->forcer_prochain_drop == 0)
     {
         drop = rand() % 100;
@@ -49,7 +50,8 @@ int ramasser_trifolium(bonus *b, const entite *joueur)
     ligne_joueur = (int)(joueur->pos.y / TAILLE_CASE);
     colonne_joueur = (int)(joueur->pos.x / TAILLE_CASE);
 
-    if (b->trefle.visible == 1 && b->effet.actif == 0 && joueur->est_en_vie == 1 && b->trefle.ligne == ligne_joueur && b->trefle.colonne == colonne_joueur)
+    if (b->trefle.visible == 1 && b->effet.actif == 0 && joueur->est_en_vie == 1 
+        && b->trefle.ligne == ligne_joueur && b->trefle.colonne == colonne_joueur)
     {
         touche = 1;
         b->trefle.visible = 0;
@@ -116,8 +118,7 @@ void afficher_trifolium(const bonus *b)
         clock_gettime(CLOCK_MONOTONIC, &maintenant);
         secondes =
             (maintenant.tv_sec - b->trefle.apparition.tv_sec) + (maintenant.tv_nsec - b->trefle.apparition.tv_nsec) / 1e9;
-        if (secondes < 0.0)
-            secondes = 0.0;
+        if (secondes < 0.0) secondes = 0.0;
         if (sprite_trifolium != NULL)
         {
             frame = (int)(secondes / TEMPS_APPARITION * FRAME_TRIFOLIUM);

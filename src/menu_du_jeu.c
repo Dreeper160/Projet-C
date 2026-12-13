@@ -130,10 +130,6 @@ void charger_fond_et_police(Ressources *res){
         res->police_bouton = MLV_load_font(FONT, 20);
         res->police_titre = MLV_load_font(FONT, 50);
     }
-    else{
-        res->police_bouton = NULL;
-        res->police_titre = NULL;
-    }
 }
 
 void liberer_fond_et_police(Ressources *res){

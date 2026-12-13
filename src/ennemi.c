@@ -61,6 +61,7 @@ void afficher_ennemi(entite e, MLV_Image *sprite_ennemi) {
 }
 
 void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
+    int exite = 0;
     float futur_x, futur_y;
     float vitesse = 1.0;
     int rayon_y = (HAUTEUR_JOUEUR / 2) + 2;
@@ -72,7 +73,7 @@ void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
     e->en_mouvement = 0;
     direction = e->direction;
 
-    for (essai = 0; essai < 4; essai++)
+    for (essai = 0; essai < 4 && exite != 1; essai++)
     {
         futur_x = e->pos.x;
         futur_y = e->pos.y;
@@ -105,7 +106,7 @@ void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
             map[coter_bas][coter_droite] == 0)
         {
             
-            /* gestion de l'annimation */
+            /* gestion de l'animation */
             if (e->en_mouvement == 1){
                 int temps_actuel = MLV_get_time();
 
@@ -125,10 +126,9 @@ void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
             e->pos.y = futur_y;
             e->direction = direction;
             e->en_mouvement = 1;
-            return;
+            exite = 1;
         }
-
-        direction = rand() % 4;
+        if (exite != 1) direction = rand() % 4;
     }
 }
 

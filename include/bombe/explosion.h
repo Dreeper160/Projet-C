@@ -17,7 +17,7 @@ typedef struct
 typedef struct
 {
     case_explosion cases[LIGNES * COLONNES]; /** Cases touchées par les flammes. */
-    int nb_cases;                            /** Nombre de cases valides dans cases. */
+    int nb_cases;                            /** Nombre de cases touché valide dans cases. */
     int active;                              /** Indique si l'explosion est encore active. */
     struct timespec temps_apparition;        /** Heure d'apparition, avec CLOCK_MONOTONIC. */
 } explosion;

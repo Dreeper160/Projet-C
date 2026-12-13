@@ -59,7 +59,7 @@ void afficher_bombe(bombe bombe, int bonus_actif)
 
         if (sprite_bombe_ignite != NULL)
         {
-            frame = (int)(secondes_ignite / T_IGNITE * FRAMES_IGNITE);
+            frame = (int)(secondes_ignite / T_IGNITE * FRAMES_IGNITE); /* calcule la frame quelle frame mettre selon le moment */
             if (frame >= FRAMES_IGNITE)
                 frame = FRAMES_IGNITE - 1;
 
@@ -93,7 +93,7 @@ void afficher_bombe(bombe bombe, int bonus_actif)
     }
     else
     {
-        sprite = bonus_actif && sprite_bombe_bonus != NULL
+        sprite = bonus_actif && sprite_bombe_bonus != NULL 
                      ? sprite_bombe_bonus
                      : sprite_bombe;
 

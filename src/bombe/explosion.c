@@ -1,10 +1,5 @@
 #include "explosion.h"
 #include <MLV/MLV_all.h>
-#define HAUT 0
-#define BAS 1
-#define GAUCHE 2
-#define DROITE 3
-#define FRAMES_EXPLOSION 12
 
 static MLV_Image *sprite_explosion = NULL;
 
@@ -149,8 +144,7 @@ int entite_touche_explosion(const explosion *exp, const entite *e)
     int sortir;
     touche = 0;
     sortir = 0;
-    if (exp->active == 0 || e->est_en_vie == 0)
-        sortir = 1;
+    if (exp->active == 0 || e->est_en_vie == 0) sortir = 1;
 
     ligne_entite = (int)(e->pos.y / TAILLE_CASE);
     colonne_entite = (int)(e->pos.x / TAILLE_CASE);
@@ -158,10 +152,7 @@ int entite_touche_explosion(const explosion *exp, const entite *e)
     for (i = 0; i < exp->nb_cases && sortir != 1; i++)
     {
         if (exp->cases[i].ligne == ligne_entite &&
-            exp->cases[i].colonne == colonne_entite)
-        {
-            touche = 1;
-        }
+            exp->cases[i].colonne == colonne_entite) touche = 1;
     }
 
     return touche;

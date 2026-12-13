@@ -30,8 +30,7 @@ void gerer_pause(Partie *p, Ressources *res)
         else if (etat_p == Sauvegarder)
         {
             slot = choisir_slot_sauvegarde(res);
-            if ((!est_plein(slot) ||
-                boucle_message_box(res) == Oui) && (slot >= 1 && slot <= 4)){
+            if ((!est_plein(slot) || boucle_message_box(res) == Oui) && (slot >= 1 && slot <= 4)){
                 sauvegarder_partie(p, slot);
             }
             /* On reaffiche l'ecran de pause et efface par l'ecran des slots */
