@@ -5,27 +5,27 @@
 #include <MLV/MLV_all.h>
 #include "ressources.h"
 
-/* Repris de main : boutons de l'ecran de defaite */
+/* boutons de l'ecran de defaite */
 typedef struct{
     int pos_x_v[NB_MAX_V_D];
     int pos_y_v[NB_MAX_V_D];
     char *textes[NB_MAX_V_D];
 }defaite;
 
-/* Repris de main : boutons de l'ecran de victoire */
+/* boutons de l'ecran de victoire */
 typedef struct{
     int pos_x_v[NB_MAX_V_D];
     int pos_y_v[NB_MAX_V_D];
     char *textes[NB_MAX_V_D];
 }victoire;
 
-/* Repris de main : choix possibles sur l'ecran de victoire */
+/* choix possibles sur l'ecran de victoire */
 typedef enum{
     Continuer_v = 1,
     Menu_principale_v = 2
 } Etats_victoire;
 
-/* Repris de main : choix possibles sur l'ecran de defaite */
+/* choix possibles sur l'ecran de defaite */
 typedef enum{
     Rejouer = 1,
     Menu_principale_d = 2
@@ -34,7 +34,7 @@ typedef enum{
 int verif_victoire(int map[LIGNES][COLONNES], int nb_ennemi);
 int verif_defaite(int t, entite j);
 
-/* Repris de main : preparation et affichage des ecrans */
+/* preparation et affichage des ecrans */
 void init_def(defaite *m);
 void init_vic(victoire *m);
 void verification_font_exist_vic_def(int x, int y, char *textes, MLV_Font *font_boutons);

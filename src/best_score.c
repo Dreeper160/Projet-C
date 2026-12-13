@@ -39,7 +39,7 @@ void verification_font_exist_score(int x, int y, int nb, int s, MLV_Font *font_b
             MLV_COLOR_WHITE,nb,s); /*Sinon il n'a pas la parametre with_font donc police par défault*/
 }
 
-/* Ajout : affiche le classement des 10 meilleurs scores. */
+/* affiche le classement des 10 meilleurs scores. */
 void interface_best_score(Ressources *res, int t[])
 {
     int i, x = 200, y = 160, nb = 1;
