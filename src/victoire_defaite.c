@@ -79,7 +79,6 @@ void afficher_victoire(victoire *m, Ressources *res){
     for (i = 0; i < NB_MAX_V_D; i++){
         verification_font_exist_vic_def(m->pos_x_v[i], m->pos_y_v[i], m->textes[i], res->police_bouton);
     }
-    MLV_actualise_window();
 }
 
 void afficher_defaite(defaite *m, Ressources *res){
@@ -96,7 +95,6 @@ void afficher_defaite(defaite *m, Ressources *res){
     for (i = 0; i < NB_MAX_V_D; i++){
         verification_font_exist_vic_def(m->pos_x_v[i], m->pos_y_v[i], m->textes[i], res->police_bouton);
     }
-    MLV_actualise_window();
 }
 
 /* attend un clic et renvoie le bouton choisi (-1 sinon) */
