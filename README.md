@@ -7,7 +7,7 @@ Le jeu utilise la bibliothèque graphique MLV pour l'affichage.
 
 ### Fonctionnalités classiques/obligatoires
 - Pose de bombe avec un timer modulable en une macro.
-- Propagation des explosions, avec arrêt sur les murs cassables et incassables.
+- Propagation des explosions, avec arrêt sur les murs incassables.
 - Capacité du jeu à pouvoir se lancer en l'absence des ressources nécessaires. Les textures sont remplacées par des formes génériques de la bibliothèque MLV.
 - Déplacement du joueur en 4 directions sur une grille.
 - Menu principal fonctionnel : Jouer, Charger une partie, Meilleurs Scores, Quitter.
@@ -18,17 +18,20 @@ Le jeu utilise la bibliothèque graphique MLV pour l'affichage.
 - Gestion de génération aléatoire de niveau à partir du niveau 2.
 - Système de victoire et de défaite avec écrans d'affichage.
 - Système de classement pour voir les meilleurs scores.
+- Système de sauvegarde stocké dans `saves/sauvegardeX.txt` (X allant de 1 à 4), avec confirmation avant l'écrasement d'une sauvegarde.
 --- 
 ### Calcul du score
- 50 = mur cassable détruit
+50 = mur cassable détruit
 
- 150 = ennemi tué
+150 = ennemi tué
+
+Score final = Score + 10 x temps restant (en cas de victoire)
  
 
 ### Fonctionnalités personnalisées
 - Thème du jeu : Undertale de Toby Fox.
 - Ajout d'ennemis pour les niveaux 2+.
-- Ajout du bonus Trifolium à taux d'apparition modulable (par défaut 1 %). Il rend le joueur invincible pendant 15 secondes et donne une bombe Dodoco qui explose dans un rayon plus large.
+- Ajout du bonus Trifolium à taux d'apparition modulable (par défaut 1 %). Il rend le joueur invincible pendant 15 secondes et donne une bombe Dodoco qui explose dans un rayon plus large et qui a la possibilité de traverser les murs.
 
 ## Build
 Prérequis :
