@@ -66,8 +66,8 @@ void afficher_ennemi(entite e, MLV_Image *sprite_ennemi) {
 void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
     float futur_x, futur_y;
     float vitesse = 1.0;
-    int rayon_x = (HAUTEUR_JOUEUR / 2) + 2;
-    int rayon_y = (LARGEUR_JOUEUR / 2) + 2;
+    int rayon_y = (HAUTEUR_JOUEUR / 2) + 2;
+    int rayon_x = (LARGEUR_JOUEUR / 2) + 2;
     int coter_gauche, coter_droite, coter_haut, coter_bas;
     int direction, essai;
     int max_frames = 4; /* correspond au nb d'image dans le sprite */
@@ -97,10 +97,10 @@ void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
             e->en_mouvement = 1;
         }
 
-        coter_gauche = (futur_x - rayon_y) / TAILLE_CASE;
-        coter_droite = (futur_x + rayon_y) / TAILLE_CASE;
-        coter_haut = (futur_y - rayon_x) / TAILLE_CASE;
-        coter_bas = (futur_y + rayon_x) / TAILLE_CASE;
+        coter_gauche = (futur_x - rayon_x) / TAILLE_CASE;
+        coter_droite = (futur_x + rayon_x) / TAILLE_CASE;
+        coter_haut = (futur_y - rayon_y) / TAILLE_CASE;
+        coter_bas = (futur_y + rayon_y) / TAILLE_CASE;
 
         if (map[coter_haut][coter_gauche] == 0 &&
             map[coter_haut][coter_droite] == 0 &&
@@ -136,8 +136,8 @@ void deplacer_ennemi(entite *e, int map[LIGNES][COLONNES]){
 }
 
 void joueur_touche_ennemi(entite e, entite *j){
-    int rayon_x = (HAUTEUR_JOUEUR / 2) + 2;
-    int rayon_y = (LARGEUR_JOUEUR / 2) + 2;
+    int rayon_y = (HAUTEUR_JOUEUR / 2) + 2;
+    int rayon_x = (LARGEUR_JOUEUR / 2) + 2;
     float pos_x_j = j->pos.x;
     float pos_y_j = j->pos.y;
     float pos_x_e = e.pos.x;
@@ -145,14 +145,14 @@ void joueur_touche_ennemi(entite e, entite *j){
     float coter_gauche_j, coter_droite_j, coter_haut_j, coter_bas_j;
     float coter_gauche_e, coter_droite_e, coter_haut_e, coter_bas_e;
 
-    coter_gauche_j = (pos_x_j - rayon_y);
-    coter_droite_j = (pos_x_j + rayon_y);
-    coter_haut_j   = (pos_y_j - rayon_x);
-    coter_bas_j    = (pos_y_j + rayon_x);
-    coter_gauche_e = (pos_x_e - rayon_y);
-    coter_droite_e = (pos_x_e + rayon_y);
-    coter_haut_e   = (pos_y_e - rayon_x);
-    coter_bas_e    = (pos_y_e + rayon_x);
+    coter_gauche_j = (pos_x_j - rayon_x);
+    coter_droite_j = (pos_x_j + rayon_x);
+    coter_haut_j   = (pos_y_j - rayon_y);
+    coter_bas_j    = (pos_y_j + rayon_y);
+    coter_gauche_e = (pos_x_e - rayon_x);
+    coter_droite_e = (pos_x_e + rayon_x);
+    coter_haut_e   = (pos_y_e - rayon_y);
+    coter_bas_e    = (pos_y_e + rayon_y);
 
     if (e.est_en_vie == 1){
         if (coter_gauche_j <= coter_droite_e && coter_droite_j >= coter_gauche_e 

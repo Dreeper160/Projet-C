@@ -32,7 +32,6 @@ void initialiser_partie(Partie *p)
     p->mtop = 0;
 }
 
-/* Met a jour la bombe, son explosion et la duree du bonus actif */
 void mettre_a_jour_bombes_et_bonus(Partie *p)
 {
     int bonus_actif_precedent;
