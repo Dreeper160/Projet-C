@@ -17,7 +17,7 @@
 /*Joueur*/
 #define VITESSE_JOUEUR 3
 #define HAUTEUR_JOUEUR (TAILLE_CASE - 8)
-#define LARGEUR_JOUEUR ((HAUTEUR_JOUEUR * 2) / 3)
+#define LARGEUR_JOUEUR ((HAUTEUR_JOUEUR * 2) / 3) /* ratio 2/3 pour respecter les proportions des sprites */
 /*Bombe et explosion*/
 #define RAYON_BONUS 3
 #define FRAME_TRIFOLIUM 4

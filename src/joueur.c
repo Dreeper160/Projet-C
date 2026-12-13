@@ -57,10 +57,11 @@ void deplacer_joueur(entite *j, MLV_Keyboard_button touche, int map[LIGNES][COLO
     float futur_y = j->pos.y;
     int vitesse = VITESSE_JOUEUR; /* le joueur avance de 3 pixels à chaque image */
     /* le rayon physique du joueur */
-    int rayon_x = (HAUTEUR_JOUEUR / 2) - 2;
-    int rayon_y = (LARGEUR_JOUEUR / 2) - 2;
+    int rayon_y = (HAUTEUR_JOUEUR / 2) - 2;
+    int rayon_x = (LARGEUR_JOUEUR / 2) - 2;
     int max_frames = 4; /* correspond au nb d'image dans le sprite */
     int coter_gauche, coter_droite, coter_haut, coter_bas;
+    int temps_actuel;
     /* on réinitialise le mouvement pour que le joueur s'arrête si on ne touche à rien */
     j->en_mouvement = 0;
     if (touche == MLV_KEYBOARD_UP || touche == MLV_KEYBOARD_z){
@@ -83,9 +84,9 @@ void deplacer_joueur(entite *j, MLV_Keyboard_button touche, int map[LIGNES][COLO
         j->direction = 3; /* Ligne 3 de l'image vaut droite */
         j->en_mouvement = 1;
     }
-    /* gestion de l'annimation */
+    /* gestion de l'animation */
     if (j->en_mouvement == 1){
-        int temps_actuel = MLV_get_time();
+        temps_actuel = MLV_get_time();
         /* On soustrait l'heure actuelle à l'ancienne heure pour voir le temps écoulé pour ne pas dépendre du nb de fps
            le temps 200ms est choisit arbitrairement pour avoir une animation fluide */
         if (temps_actuel - j->vitesse_anim >= 200){
@@ -98,10 +99,10 @@ void deplacer_joueur(entite *j, MLV_Keyboard_button touche, int map[LIGNES][COLO
     else j->vitesse_anim = MLV_get_time(); /* on garde le temps actuelle si le joueur est à l'arret pour ne pas faire bugger l'animation */
     /* on calcule où se trouveront les 4 bords du joueur en pixels
        on divise par TAILLE_CASE pour savoir dans quelles cases de la map ils tombent */
-    coter_gauche = (futur_x - rayon_y) / TAILLE_CASE;
-    coter_droite = (futur_x + rayon_y) / TAILLE_CASE;
-    coter_haut   = (futur_y - rayon_x) / TAILLE_CASE;
-    coter_bas    = (futur_y + rayon_x) / TAILLE_CASE;
+    coter_gauche = (futur_x - rayon_x) / TAILLE_CASE;
+    coter_droite = (futur_x + rayon_x) / TAILLE_CASE;
+    coter_haut   = (futur_y - rayon_y) / TAILLE_CASE;
+    coter_bas    = (futur_y + rayon_y) / TAILLE_CASE;
     /* on vérifie que les 4 coins du joueur sont bien sur de l'air (0) */
     if (map[coter_haut][coter_gauche] == 0 &&
         map[coter_haut][coter_droite] == 0 &&
