@@ -74,15 +74,15 @@ void gerer_directions_et_pause(Partie *p, Ressources *res)
     {
         p->touche_deplacement = MLV_KEYBOARD_RIGHT;
     }
-    else if (MLV_get_keyboard_state(MLV_KEYBOARD_r) == MLV_PRESSED)
+    if (MLV_get_keyboard_state(MLV_KEYBOARD_r) == MLV_PRESSED)
+    {
+        if (!p->touche_rand)
         {
-            if (!p->touche_rand)
-            {
-                demarrer_niveau_aleatoire(p);
-                p->touche_rand = 1;
-            }
+            demarrer_niveau_aleatoire(p);
+            p->touche_rand = 1;
         }
-        else p->touche_rand = 0;
+    }
+    else p->touche_rand = 0;
 }
 
 void gerer_pose_bombe(Partie *p)

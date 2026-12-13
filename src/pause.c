@@ -37,12 +37,9 @@ void taille_boite_pause(char *texte, MLV_Font *font_boutons, int *w, int *h){
 
 void afficher_pause(Pause *m, Ressources *res){
     int i;
-    int w = MLV_get_window_width();
-    int h = MLV_get_window_height();
     MLV_clear_window(MLV_COLOR_BLACK); /*Par défault si le fond ne charger pas on a un fond noir*/
   
-    if (res->fond != NULL){ /*Si le fichier du fond existe on le charge*/
-        MLV_resize_image(res->fond, w, h);
+    if (res->fond != NULL){
         MLV_draw_image(res->fond, 0, 0);
     } 
 

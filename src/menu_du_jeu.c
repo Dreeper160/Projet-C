@@ -40,12 +40,9 @@ void taille_boite(char *texte, MLV_Font *font_boutons, int *w, int *h){
 
 void afficher_menu(Menu *m, Ressources *res){
     int i;
-    int w = MLV_get_window_width();
-    int h = MLV_get_window_height();
     MLV_clear_window(MLV_COLOR_BLACK); /*Par défault si le fond ne charger pas on a un fond noir*/
   
-    if (res->fond != NULL){ /*Si le fichier du fond existe on le charge*/
-        MLV_resize_image(res->fond, w, h);
+    if (res->fond != NULL){
         MLV_draw_image(res->fond, 0, 0);
     } 
 
@@ -127,6 +124,7 @@ Si le fopen return NULL on met les police a NULL pour init la police par default
 void charger_fond_et_police(Ressources *res){
     FILE *f = fopen(FONT,"r");
     res->fond = MLV_load_image("Ressources/30CF3D99-A218-4D1E-A230-D27B0C4E1571.jpg");
+    if (res->fond != NULL) MLV_resize_image(res->fond, COLONNES * TAILLE_CASE, LIGNES * TAILLE_CASE);
     if (f != NULL){
         fclose(f);
         res->police_bouton = MLV_load_font(FONT, 20);
