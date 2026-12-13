@@ -54,6 +54,7 @@ int charger_partie(Partie *p, int slot){
         fprintf(stderr, "Erreur ouverture sauvegarde\n");
         return -1;
     }
+    /* Lit les entites, le timer, la grille, le niveau, le theme puis le score dans cet ordre. */
     fscanf(f,"%d %f %f %d %d %d\n", &p->joueur.est_en_vie, &p->joueur.pos.x, &p->joueur.pos.y, &p->joueur.direction, &p->joueur.en_mouvement, &p->joueur.frame_actuelle);
     p->joueur.vitesse_anim = MLV_get_time();
     fscanf(f,"%d",&p->nb_ennemis);

@@ -10,17 +10,17 @@ typedef struct {
 } Images_niveau;
 
 
-/* @brief */
+/* Charge la configuration statique du premier niveau. */
 void rempl_lvl_1(int map[LIGNES][COLONNES]);
-/* @brief */
+/* Remplit une carte aleatoire tout en preservant les murs incassables. */
 void rempl_lvl_rand(int map[LIGNES][COLONNES]);
-/* @brief */
+/* Enregistre les cases libres utilisables pour le placement des ennemis. */
 int detect_zeros(int tab_x[LIGNES*COLONNES],int tab_y[LIGNES*COLONNES],int map[LIGNES][COLONNES]);
-/* @brief */ 
+/* Charge les images du sol, des murs cassables et incassables selon le theme. */
 void charger_images_niveau(Images_niveau *imgs, int n);
-/* @brief */
+/* Dessine la grille a partir des valeurs numeriques de la carte. */
 void afficher_niveau(int map[LIGNES][COLONNES], Images_niveau imgs);
-/* @brief */
+/* Libere les images associees au theme. */
 void liberer_images_niveau(Images_niveau *imgs);
 
 #endif

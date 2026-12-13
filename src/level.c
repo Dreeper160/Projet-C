@@ -97,8 +97,9 @@ void rempl_lvl_rand(int map[LIGNES][COLONNES]){
     }
 }
 
-int detect_zeros(int tab_x[LIGNES*COLONNES],int tab_y[LIGNES*COLONNES],int map[LIGNES][COLONNES]){ /*Je prend une taille assez grande pour les tab au cas ou*/
+int detect_zeros(int tab_x[LIGNES*COLONNES],int tab_y[LIGNES*COLONNES],int map[LIGNES][COLONNES]){
     int i,j,n=0;
+    /* Les cases libres sont recoltees apres exclusion du spawn et de ses cases adjacentes. */
     for(i=1;i<LIGNES-1;i++){
         for(j=1;j<COLONNES-1;j++){
             if(map[i][j] == 0 && !((i == 1 && j == 1)||(i == 1 && j == 2)||(i == 2 && j == 1))){ /*Pour eviter que les mob spawn sur le sprite*/

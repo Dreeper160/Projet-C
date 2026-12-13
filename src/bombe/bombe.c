@@ -132,11 +132,9 @@ void afficher_bombe(bombe bombe, int bonus_actif)
     }
 }
 
-/*timespec contient
-    *tv_sec :secondes
-    tv_nsec: Nano secondes */
+/* CLOCK_MONOTONIC pour que le minuteur ne depende pas du nombre d'images affichees. */
 int bombe_expiree(bombe *b)
-{ /*Recuperation du temps actuel */
+{
     struct timespec now;
     double secondes;
     double secondes_ignite;
@@ -144,7 +142,7 @@ int bombe_expiree(bombe *b)
 
     expiree = 0;
     clock_gettime(CLOCK_MONOTONIC, &now);
-    /*Les nano secondes passé sont utilisé pour L'EXACTITUDE de du calcul de secondes passé pour eviter les bypass*/
+    /* Le calcul combine les secondes et les nanosecondes pour obtenir une duree exacte. */
     secondes = (now.tv_sec - b->temps_pose.tv_sec) + (now.tv_nsec - b->temps_pose.tv_nsec) / 1e9;
 
     if (b->state == BOMBE_MECHE && secondes >= T_MAX)

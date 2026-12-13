@@ -3,6 +3,7 @@
 int verif_victoire(int map[LIGNES][COLONNES], int nb_ennemis){
     int i, j;
     int res = 0;
+    /* Cette fonction retourne 1 tant que la victoire n'est pas obtenue. */
     for (i = 0; i < LIGNES; i++){
         for (j = 0; j < COLONNES; j++) if (map[i][j] == 1) res = 1;
     }
