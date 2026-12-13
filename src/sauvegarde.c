@@ -138,12 +138,9 @@ void taille_boite_sauv_et_charg_mess_b(char *texte, MLV_Font *font_boutons, int 
 
 void afficher_sauvegarder(Sauvegarde *m, Ressources *res){
     int i;
-    int w = MLV_get_window_width();
-    int h = MLV_get_window_height();
     MLV_clear_window(MLV_COLOR_BLACK); /*Par défault si le fond ne charger pas on a un fond noir*/
   
-    if (res->fond != NULL){ /*Si le fichier du fond existe on le charge*/
-        MLV_resize_image(res->fond, w, h);
+    if (res->fond != NULL){
         MLV_draw_image(res->fond, 0, 0);
     } 
 
@@ -158,12 +155,9 @@ void afficher_sauvegarder(Sauvegarde *m, Ressources *res){
 
 void afficher_charger_p(Sauvegarde *m, Ressources *res){
     int i;
-    int w = MLV_get_window_width();
-    int h = MLV_get_window_height();
     MLV_clear_window(MLV_COLOR_BLACK); /*Par défault si le fond ne charger pas on a un fond noir*/
   
-    if (res->fond != NULL){ /*Si le fichier du fond existe on le charge*/
-        MLV_resize_image(res->fond, w, h);
+    if (res->fond != NULL){
         MLV_draw_image(res->fond, 0, 0);
     } 
 
@@ -272,12 +266,9 @@ int est_plein(int slot){
 
 void afficher_message_box(MessageBox *m, Ressources *res){
     int i;
-    int w = MLV_get_window_width();
-    int h = MLV_get_window_height();
     MLV_clear_window(MLV_COLOR_BLACK); /*Par défault si le fond ne charger pas on a un fond noir*/
   
-    if (res->fond != NULL){ /*Si le fichier du fond existe on le charge*/
-        MLV_resize_image(res->fond, w, h);
+    if (res->fond != NULL){
         MLV_draw_image(res->fond, 0, 0);
     } 
 
